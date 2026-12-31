@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What to image tonight</title>
-<meta name="description" content="An astrophotography plan for tonight, for any location: targets and times for your own telescopes, the cloud forecast and how dark the sky is.">
+<meta name="description" content="An astrophotography plan for tonight or any night ahead, for any location: targets and times for your own telescopes, the cloud forecast and how dark the sky is.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#120709;--deep:#2b0a0d;--ink:#f8eeec;--soft:#d9bfbb;--red:#ff6a4d;--blue:#6cc0f5;--rule:#6b2a2a}
@@ -52,25 +52,26 @@ a{color:var(--blue)}
 footer{padding:24px 0 40px}
 @media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}section{padding:38px 0}.two{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:4px}.bar,.cloud{margin-bottom:10px}.bar span{font-size:12px;padding:0 0 0 3px}.cloud div{font-size:0}.hrs span:nth-child(even){display:none}
 thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10px 0}td{display:block;border:0;padding:1px 0}}
-#map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#mapbox{margin-top:16px}#gear{margin-top:44px}#kitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:18px 0}#kit{display:block}.rig{border:1px solid var(--rule);border-radius:6px;padding:8px 18px 18px;margin:0 0 20px}.rig legend{font-weight:800;font-size:20px;padding:0 8px;margin-left:-8px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}select{display:block;width:100%;height:46px;margin-top:4px;padding:0 8px;font:16px Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}.cap{font-weight:600;margin:16px 0 0}.ticks{display:flex;flex-wrap:wrap;gap:0 24px}#kit .ticks label{display:flex;min-height:44px;font-weight:400;cursor:pointer}#kit .ticks input{width:22px;height:22px;margin:0;padding:0}.fov{color:var(--blue);font-weight:600;margin:6px 0 12px}#kitstate{color:var(--blue);font-weight:600;margin:16px 0 0}#kitstate:empty{display:none}#linkbox{display:block;margin-top:16px;font-weight:600}#link{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Archivo,sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}#kitlist input{margin:0}#kitlist dd{padding-left:34px}#kitlist .out dd{opacity:.65}.line b,.rig legend,#kitlist dt,h3{overflow-wrap:anywhere}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#map{height:340px}.cells{grid-template-columns:1fr 1fr}.cells label:has([data-q=z]){grid-column:1/-1}.rig{padding:8px 12px 14px}}</style>
+#map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#form{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr))}#mapbox{margin-top:16px}#gear{margin-top:44px}#kitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:18px 0}#kit{display:block}.rig{border:1px solid var(--rule);border-radius:6px;padding:8px 18px 18px;margin:0 0 20px}.rig legend{font-weight:800;font-size:20px;padding:0 8px;margin-left:-8px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}select{display:block;width:100%;height:46px;margin-top:4px;padding:0 8px;font:16px Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}.cap{font-weight:600;margin:16px 0 0}.ticks{display:flex;flex-wrap:wrap;gap:0 24px}#kit .ticks label{display:flex;min-height:44px;font-weight:400;cursor:pointer}#kit .ticks input{width:22px;height:22px;margin:0;padding:0}.fov{color:var(--blue);font-weight:600;margin:6px 0 12px}#kitstate{color:var(--blue);font-weight:600;margin:16px 0 0}#kitstate:empty{display:none}#linkbox{display:block;margin-top:16px;font-weight:600}#link{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Archivo,sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}#kitlist input{margin:0}#kitlist dd{padding-left:34px}#kitlist .out dd{opacity:.65}.line b,.rig legend,#kitlist dt,h3{overflow-wrap:anywhere}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#form{grid-template-columns:1fr 1fr}#map{height:340px}.cells{grid-template-columns:1fr 1fr}.cells label:has([data-q=z]){grid-column:1/-1}.rig{padding:8px 12px 14px}}</style>
 </head>
 <body>
 <header><div class="top"><div class="in">
-<h1>What to image tonight</h1>
+<h1 id="title">What to image tonight</h1>
 <p id="day"></p>
 <p id="best"></p>
 <small>Pictured: the Soul Nebula</small>
 </div></div></header>
 <main>
 <section class="band" style="padding:36px 0"><div class="in">
-<h2>Where are you imaging from?</h2>
-<p>Enter a town, choose a place on the map, or paste a position copied from Google Maps. This device remembers your last place.</p>
-<form id="form">
+<h2>Where and when are you imaging?</h2>
+<p>Enter a town, choose a place on the map, or paste a position copied from Google Maps. This device remembers your last place. The date starts on tonight, and you can plan up to two years ahead.</p>
+<form id="form" novalidate>
 <label>Town or city<input id="town" list="towns" autocomplete="off" placeholder="For example, York"></label>
 <label>Latitude<input id="lat" inputmode="text" autocomplete="off" placeholder="53.96"></label>
 <label>Longitude<input id="lon" inputmode="text" autocomplete="off" placeholder="-1.08"></label>
 <label>Lowest height (°)<input id="low" inputmode="numeric" autocomplete="off" value="40"></label>
-<div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button></div>
+<label>Night starting on<input id="date" type="date"></label>
+<div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button> <button type="button" class="alt" id="today" hidden>Back to tonight</button></div>
 </form>
 <datalist id="towns"></datalist>
 <div id="mapbox" hidden><p>Click or tap where you image from. Drag to move the map.</p><div id="map" role="application" aria-label="Map for choosing your location"></div></div>
@@ -79,7 +80,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <div id="gear">
 <h2>What are you imaging with?</h2>
 <p>The page picks targets that suit each telescope, camera and filter. It opens with an example set. Your own is saved on this device, so there is no account to make.</p>
-<p>Tick the telescopes you are using tonight at this place. Another night or place starts with them all ticked.</p>
+<p><span id="which"></span> Another night or place starts with them all ticked.</p>
 <dl id="kitlist"></dl>
 <div class="btn"><button type="button" class="alt" id="editkit" aria-expanded="false" aria-controls="kit">Change equipment</button><button type="button" class="alt" id="share">Copy to another device</button></div>
 <form id="kit" hidden novalidate>
@@ -149,7 +150,7 @@ const tidy=l=>{if(!Array.isArray(l)||!l.length||l.length>6)return null;const o=[
 const field=r=>r.s.map(s=>2*Math.atan(s/2/r.f)/R),shape=r=>field(r).map(d=>d>=1?d.toFixed(1)+"°":Math.round(d*60)+"′").join(" by ");
 let kit=EXAMPLE;
 // Telescopes left out, remembered for one night at one place; every other night and place starts with all of them in use
-const OFF="imaging-left-out",spot=p=>`${evening(p.tz,Date.now())} ${p.lat.toFixed(2)} ${p.lon.toFixed(2)}`,tag=(r,i)=>i+" "+r.n;
+const OFF="imaging-left-out",spot=p=>`${eveOf(p)} ${p.lat.toFixed(2)} ${p.lon.toFixed(2)}`,tag=(r,i)=>i+" "+r.n;
 let left={};try{const o=JSON.parse(localStorage.getItem(OFF));if(o&&typeof o==="object")for(const k in o)if(Array.isArray(o[k]))left[k]=o[k]}catch{}
 const inUse=(p,r,i)=>!(left[spot(p)]||[]).includes(tag(r,i));
 const setUse=(p,r,i,on)=>{const k=spot(p),t=tag(r,i),l=(left[k]||[]).filter(x=>x!==t);if(!on)l.push(t);left[k]=l;const d=Date.now()-3*864e5;for(const x in left)if(!left[x].length||!(parseInt(x)>d))delete left[x];try{localStorage.setItem(OFF,JSON.stringify(left))}catch{}};
@@ -169,8 +170,11 @@ const clock=(t,tz)=>{const x=new Date(t).toLocaleTimeString("en-GB",{hour:"numer
 const range=(a,b,tz)=>`${clock(a,tz)} to ${clock(b,tz)}`;
 // The evening that "tonight" means at a place: before 8am it is still the night before
 const evening=(tz,now)=>{const o={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(now))o[x.type]=+x.value;return Date.UTC(o.year,o.month-1,o.day-(o.hour<8?1:0))};
+// The night being planned: tonight, or a later date if one is chosen (kept only while the page is open)
+let night=null;
+const eveOf=(p,t=Date.now())=>{const e=evening(p.tz,t);return night>e?night:e},when=()=>night?"that night":"tonight";
 const make=(p,now)=>{
- const eve=evening(p.tz,now),mid=Math.round((eve+864e5-p.lon/15*36e5)/STEP)*STEP,S=[];for(let t=mid-12*36e5;t<=mid+12*36e5;t+=STEP)S.push({t,sun:sunHigh(t,p),moon:moonHigh(t,p)});
+ const eve=eveOf(p,now),mid=Math.round((eve+864e5-p.lon/15*36e5)/STEP)*STEP,S=[];for(let t=mid-12*36e5;t<=mid+12*36e5;t+=STEP)S.push({t,sun:sunHigh(t,p),moon:moonHigh(t,p)});
  const day=new Date(eve).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).replace(",","");
  const allow=(k,x)=>k==="c"?x.sun<-18&&x.moon<-.8:k==="o"?x.sun<-12&&x.moon<-.8:k==="m"?x.sun<-15:x.sun<-12;
  const up=(n,t)=>high(OB[n][0]*15,OB[n][1],t,p),ha=(n,t)=>((lst(t,p.lon)-OB[n][0]*15)%360+540)%360-180;
@@ -215,7 +219,7 @@ const forecast=async(p,v)=>{
  const c=hrs.map(x=>middle(at("cloud_cover",x))),clear=hrs.filter(x=>c[x]<=40),bad=hrs.filter(x=>c[x]>=75);
  const agree=hrs.filter(x=>Math.max(...at("cloud_cover",x))<=40),split=hrs.filter(x=>{const a=at("cloud_cover",x);return Math.max(...a)-Math.min(...a)>=60});
  const g=hrs.flatMap(x=>at("wind_gusts_10m",x)),t=hrs.flatMap(x=>at("temperature_2m",x)),gap=Math.min(...hrs.map(x=>middle(at("temperature_2m",x))-middle(at("dew_point_2m",x)))),wet=hrs.filter(x=>at("precipitation",x).some(n=>n>=.1));
- return{c,best:(clear.length?`Best chance of clear sky: ${runs(clear)}.`:"No hour tonight looks properly clear.")+(bad.length?` Cloud is likely ${runs(bad)}.`:""),
+ return{c,best:(clear.length?`Best chance of clear sky: ${runs(clear)}.`:`No hour ${when()} looks properly clear.`)+(bad.length?` Cloud is likely ${runs(bad)}.`:""),
  w:[["Cloud",(agree.length?`Every forecast has it mostly clear ${runs(agree)}.`:"There is no hour when every forecast is mostly clear.")+(split.length?` They disagree widely ${runs(split)}.`:"")],
  ["Wind",`Gusts of ${Math.round(Math.min(...g))} to ${Math.round(Math.max(...g))} mph through the night.`+(Math.max(...g)>=20?" Check the first long-focus frames for trailed stars.":"")],
  ["Dew and frost",`Between ${Math.round(Math.max(...t))||0}°C and ${Math.round(Math.min(...t))||0}°C. `+(gap<3?"Close to the dew point, so have the dew heaters on.":"Not very close to the dew point, but keep an eye on it.")],
@@ -236,10 +240,13 @@ const drawLine=(v,c)=>{const pos=h=>h/v.span*100;
  $("line").innerHTML=(c?`<b>Cloud</b><div class="cloud" style="grid-template-columns:repeat(${v.span},1fr)">${c.map(c=>`<div style="background:rgb(108 192 245/${(.08+.92*(1-c/100)).toFixed(2)});color:${c<50?"#1d0705":"#f8eeec"}">${+c}%</div>`).join("")}</div>`:"")
  +v.bars.map(([n,b,f])=>`<b>${esc(n)}</b><div class="bar">${b.map(([t,a,z,k])=>`<span class="${k}" title="${esc(t)}" style="left:${pos(a)}%;width:${pos(z)-pos(a)}%">${t}</span>`).join("")}${f.map(x=>`<i style="left:${pos(x)}%"></i>`).join("")}</div>`).join("")
  +`<b></b><div class="hrs">${v.labels.map((t,i)=>`<span style="left:${pos(i*2)}%">${t}</span>`).join("")}</div>`};
-const drawTab=v=>{$("tab").innerHTML=!v.plan.length?"<p>No telescope is ticked. Tick at least one under What are you imaging with?</p>":v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:"<p>No planned target fits here tonight.</p>")).join("")};
+const drawTab=v=>{$("tab").innerHTML=!v.plan.length?"<p>No telescope is ticked. Tick at least one under What are you imaging with?</p>":v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:`<p>No planned target fits here ${when()}.</p>`)).join("")};
 let turn=0,now=null,ask=0;
+const dayText=t=>new Date(t).toISOString().slice(0,10);
+const setNight=p=>{const e=evening(p.tz,Date.now()),d=$("date");if(night<=e)night=null;d.min=dayText(e);d.max=dayText(e+730*864e5);if(night||document.activeElement!==d)d.value=dayText(night||e);
+ $("today").hidden=!night;$("title").textContent=night?"What to image":"What to image tonight";$("which").textContent=night?"Tick the telescopes you are using that night at this place.":"Tick the telescopes you are using tonight at this place.";return night?Math.round((night-e)/864e5):0};
 const show=async p=>{
- now=p;const me=++turn,q=ask,tell=x=>{if(q===ask)$("state").textContent=x},v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
+ now=p;const me=++turn,q=ask,tell=x=>{if(q===ask)$("state").textContent=x},ahead=setNight(p),v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
  tickKit();
  $("day").textContent=`${v.day}, planned for ${p.name}.`;$("plan").hidden=!v.dark;
  $("sky").replaceChildren(...line("Checking","Reading the light pollution atlas…"));
@@ -248,14 +255,15 @@ const show=async p=>{
    ...line(f<1.1?"Almost no artificial light":`About ${f<10?f.toFixed(1):Math.round(f)} times as bright as a natural sky`,s.ratio<.33?"Dark enough for galaxies, dusty nebulae and colour when the Moon is down.":s.ratio<6?"Good for narrowband. Allow more hours for galaxies and colour, and shoot them high up.":"Bright. Narrowband will work best; galaxies and colour need many more hours."),
    ...line("Worth knowing","This is an estimate from satellite data, not a measurement. For a town it is the centre, so a site outside it will usually be darker."))
  }).catch(()=>{if(me===turn)$("sky").replaceChildren(...line("Not available just now","Could not read the light pollution atlas."))});
- if(!v.dark){$("best").textContent=`It does not get dark enough at ${p.name} tonight for this plan.`;for(const i of["back","flats","wx"])$(i).replaceChildren(...line("Nothing to plan tonight","The nights here are too light at this time of year."));$("state").textContent=say;return}
+ if(!v.dark){$("best").textContent=`It does not get dark enough at ${p.name} ${when()} for this plan.`;for(const i of["back","flats","wx"])$(i).replaceChildren(...line(`Nothing to plan ${when()}`,"The nights here are too light at this time of year."));$("state").textContent=say;return}
  drawLine(v,null);drawTab(v);$("best").textContent=v.any||!v.plan.length?v.moon:`None of the planned targets fits: they need to be above ${p.low}° in a dark enough sky. ${v.moon}`;
  $("dark").textContent=`Narrowband can run from about ${range(...v.naut,p.tz)}`+(v.astro?`, and colour and L from about ${range(...v.astro,p.tz)}, when the Moon is down.`:". It does not get fully dark for colour.")+(v.plan.some(x=>x.flips.length)?" At each flip, re-centre, check focus and restart guiding.":"");
  if(!v.plan.length)for(const i of["back","flats"])$(i).replaceChildren(...line("No telescope ticked","Tick one to see this."));
- else{$("back").replaceChildren(...v.plan.flatMap(x=>x.back?line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`):line(x.n,"No other target on the list fits here tonight.")));
+ else{$("back").replaceChildren(...v.plan.flatMap(x=>x.back?line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`):line(x.n,`No other target on the list fits here ${when()}.`)));
  $("flats").replaceChildren(...v.plan.filter(x=>x.filters.length).flatMap(x=>line(x.n,x.filters.join(", "))))}
+ if(ahead>13){$("wx").replaceChildren(...line("Too far ahead","Forecasts reach 13 nights ahead. The targets, times and Moon above do not depend on the weather."));$("state").textContent=say+" No weather forecast that far ahead yet.";return}
  $("state").textContent=say+" Checking the latest forecast…";$("wx").replaceChildren(...line("Checking","Getting the latest forecast…"));
- try{const f=await forecast(p,v);if(me!==turn)return;drawLine(v,f.c);$("best").textContent=f.best+" "+v.moon;$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));tell(say+` Forecast checked at ${clock(Date.now())}.`)}
+ try{const f=await forecast(p,v);if(me!==turn)return;drawLine(v,f.c);$("best").textContent=f.best+" "+v.moon;if(ahead>4)f.w.unshift(["Early forecast",`This is ${ahead} nights ahead, so expect it to change. Look again nearer the time.`]);$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));tell(say+` Forecast checked at ${clock(Date.now())}.`)}
  catch{if(me!==turn)return;$("wx").replaceChildren(...line("Not available just now","Could not get a forecast. It will try again in 15 minutes."));tell(say+" Could not get the latest forecast.")}
 };
 // ---- Location box ----
@@ -264,6 +272,9 @@ $("towns").replaceChildren(...PLACES.map(p=>{const o=document.createElement("opt
 const low=n=>n.trim().toLowerCase(),known=n=>PLACES.find(p=>low(p[0])===low(n))||PLACES.find(p=>low(p[0].split(",")[0])===low(n));
 const num=(s,max)=>{const m=s.trim().toUpperCase().replace(/[−–]/g,"-").match(/^(-?\d+(?:\.\d+)?)\s*°?\s*([NSEW])?$/);if(!m)return NaN;const n=+m[1]*(/[SW]/.test(m[2]||"")?-1:1);return Math.abs(n)<=max?n:NaN};
 $("town").addEventListener("input",()=>{const k=known($("town").value);$("lat").value=k?k[1]:"";$("lon").value=k?k[2]:""});
+const dateFault=()=>{const d=$("date"),t=d.valueAsNumber,f=x=>new Date(x).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});return t>=Date.parse(d.min)&&t<=Date.parse(d.max)?"":`Choose a date from ${f(d.min)} to ${f(d.max)}.`};
+$("date").addEventListener("change",()=>{const f=dateFault();if(f){$("state").textContent=f;return}const t=$("date").valueAsNumber;if(t===(night||Date.parse($("date").min)))return;night=t;show(now)});
+$("today").addEventListener("click",()=>{night=null;$("date").value=$("date").min;show(now);$("date").focus()});
 for(const i of["lat","lon"])$(i).addEventListener("input",()=>{$("town").value=""});
 const pasted=t=>{const m=t.replace(/[−–]/g,"-").match(/(?:^|@)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:$|,)/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?m:null};
 const zoneAt=async(a,o)=>{try{const z=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${a.toFixed(2)}&longitude=${o.toFixed(2)}&timezone=auto`)).json()).timezone;new Intl.DateTimeFormat("en-GB",{timeZone:z});if(z)return[z,"local time there"]}catch{}return[Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/London","this device's time zone"]};
@@ -271,6 +282,7 @@ let mark=()=>{};
 $("form").addEventListener("submit",async e=>{
  e.preventDefault();const mine=++ask,g=pasted($("town").value.trim());if(g){$("town").value="";$("lat").value=+(+g[1]).toFixed(2);$("lon").value=+(+g[2]).toFixed(2)}
  const t=$("town").value.trim(),h=+$("low").value,say=x=>{if(mine===ask)$("state").textContent=x};let p;
+ const wrong=dateFault();if(wrong)return say(wrong);night=$("date").valueAsNumber;
  if(!(h>=10&&h<=80))return say("The lowest height needs to be a number from 10 to 80.");
  if(t){let k=known(t);
   if(!k){say(`Looking up ${t}…`);try{const x=(await(await get("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(t))).json()).results?.[0];if(x)k=[[x.name,x.admin1,x.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", "),x.latitude,x.longitude,x.timezone]}catch{return say("Could not look that town up just now. Enter its latitude and longitude instead.")}}
