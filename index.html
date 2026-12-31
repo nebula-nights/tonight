@@ -52,7 +52,7 @@ a{color:var(--blue)}
 footer{padding:24px 0 40px}
 @media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}section{padding:38px 0}.two{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:4px}.bar,.cloud{margin-bottom:10px}.bar span{font-size:12px;padding:0 0 0 3px}.cloud div{font-size:0}.hrs span:nth-child(even){display:none}
 thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10px 0}td{display:block;border:0;padding:1px 0}}
-</style>
+#map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#mapbox{margin-top:16px}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#map{height:340px}}</style>
 </head>
 <body>
 <header><div class="top"><div class="in">
@@ -64,15 +64,16 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <main>
 <section class="band" style="padding:36px 0"><div class="in">
 <h2>Where are you imaging from?</h2>
-<p>Enter a town, or a latitude and longitude. This device remembers your last place.</p>
+<p>Enter a town, choose a place on the map, or paste a position copied from Google Maps. This device remembers your last place.</p>
 <form id="form">
 <label>Town or city<input id="town" list="towns" autocomplete="off" placeholder="For example, York"></label>
 <label>Latitude<input id="lat" inputmode="text" autocomplete="off" placeholder="53.96"></label>
 <label>Longitude<input id="lon" inputmode="text" autocomplete="off" placeholder="-1.08"></label>
 <label>Lowest height (°)<input id="low" inputmode="numeric" autocomplete="off" value="40"></label>
-<div class="btn"><button>Make the plan</button></div>
+<div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button></div>
 </form>
 <datalist id="towns"></datalist>
+<div id="mapbox" hidden><p>Click or tap where you image from. Drag to move the map.</p><div id="map" role="application" aria-label="Map for choosing your location"></div></div>
 <p><small>West of Greenwich is a minus longitude, and south of the equator is a minus latitude.</small></p>
 <p id="state" role="status"></p>
 </div></section>
@@ -98,7 +99,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <p style="margin-top:12px">Do not turn the camera or change focus between the last frames and the flats.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data.</small></div></footer>
+<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Map by <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, loaded only if you open it. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data.</small></div></footer>
 <noscript>This page needs JavaScript turned on.</noscript>
 <script>
 {
@@ -192,9 +193,9 @@ const drawLine=(v,c)=>{const pos=h=>h/v.span*100;
  +v.bars.map(([n,b,f])=>`<b>${n}</b><div class="bar">${b.map(([t,a,z,k])=>`<span class="${k}" title="${t}" style="left:${pos(a)}%;width:${pos(z)-pos(a)}%">${t}</span>`).join("")}${f.map(x=>`<i style="left:${pos(x)}%"></i>`).join("")}</div>`).join("")
  +`<b></b><div class="hrs">${v.labels.map((t,i)=>`<span style="left:${pos(i*2)}%">${t}</span>`).join("")}</div>`};
 const drawTab=v=>{$("tab").innerHTML=v.plan.map(x=>`<h3>${x.n}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:"<p>No planned target fits here tonight.</p>")).join("")};
-let turn=0,now=null;
+let turn=0,now=null,ask=0;
 const show=async p=>{
- now=p;const me=++turn,v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
+ now=p;const me=++turn,q=ask,tell=x=>{if(q===ask)$("state").textContent=x},v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
  $("day").textContent=`${v.day}, planned for ${p.name}.`;$("plan").hidden=!v.dark;
  $("sky").replaceChildren(...line("Checking","Reading the light pollution atlas…"));
  sky(p).then(s=>{if(me!==turn)return;if(!s)return $("sky").replaceChildren(...line("Not covered","The atlas does not reach this far north or south."));
@@ -208,8 +209,8 @@ const show=async p=>{
  $("back").replaceChildren(...v.plan.flatMap(x=>x.back?line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`):line(x.n,"No other target on the list fits here tonight.")));
  $("flats").replaceChildren(...v.plan.filter(x=>x.filters.length).flatMap(x=>line(x.n,x.filters.join(", "))));
  $("state").textContent=say+" Checking the latest forecast…";$("wx").replaceChildren(...line("Checking","Getting the latest forecast…"));
- try{const f=await forecast(p,v);if(me!==turn)return;drawLine(v,f.c);$("best").textContent=f.best+" "+v.moon;$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));$("state").textContent=say+` Forecast checked at ${clock(Date.now())}.`}
- catch{if(me!==turn)return;$("wx").replaceChildren(...line("Not available just now","Could not get a forecast. It will try again in 15 minutes."));$("state").textContent=say+" Could not get the latest forecast."}
+ try{const f=await forecast(p,v);if(me!==turn)return;drawLine(v,f.c);$("best").textContent=f.best+" "+v.moon;$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));tell(say+` Forecast checked at ${clock(Date.now())}.`)}
+ catch{if(me!==turn)return;$("wx").replaceChildren(...line("Not available just now","Could not get a forecast. It will try again in 15 minutes."));tell(say+" Could not get the latest forecast.")}
 };
 // ---- Location box ----
 const SAVE="imaging-place",put=p=>{try{localStorage.setItem(SAVE,JSON.stringify(p))}catch{}};
@@ -218,20 +219,45 @@ const low=n=>n.trim().toLowerCase(),known=n=>PLACES.find(p=>low(p[0])===low(n))|
 const num=(s,max)=>{const m=s.trim().toUpperCase().replace(/[−–]/g,"-").match(/^(-?\d+(?:\.\d+)?)\s*°?\s*([NSEW])?$/);if(!m)return NaN;const n=+m[1]*(/[SW]/.test(m[2]||"")?-1:1);return Math.abs(n)<=max?n:NaN};
 $("town").addEventListener("input",()=>{const k=known($("town").value);$("lat").value=k?k[1]:"";$("lon").value=k?k[2]:""});
 for(const i of["lat","lon"])$(i).addEventListener("input",()=>{$("town").value=""});
+const pasted=t=>{const m=t.replace(/[−–]/g,"-").match(/(?:^|@)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:$|,)/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?m:null};
+const zoneAt=async(a,o)=>{try{const z=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${a.toFixed(2)}&longitude=${o.toFixed(2)}&timezone=auto`)).json()).timezone;new Intl.DateTimeFormat("en-GB",{timeZone:z});if(z)return[z,"local time there"]}catch{}return[Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/London","this device's time zone"]};
+let mark=()=>{};
 $("form").addEventListener("submit",async e=>{
- e.preventDefault();const t=$("town").value.trim(),h=+$("low").value,say=x=>{$("state").textContent=x};let p;
+ e.preventDefault();const mine=++ask,g=pasted($("town").value.trim());if(g){$("town").value="";$("lat").value=+(+g[1]).toFixed(2);$("lon").value=+(+g[2]).toFixed(2)}
+ const t=$("town").value.trim(),h=+$("low").value,say=x=>{if(mine===ask)$("state").textContent=x};let p;
  if(!(h>=10&&h<=80))return say("The lowest height needs to be a number from 10 to 80.");
  if(t){let k=known(t);
   if(!k){say(`Looking up ${t}…`);try{const x=(await(await get("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(t))).json()).results?.[0];if(x)k=[[x.name,x.admin1,x.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", "),x.latitude,x.longitude,x.timezone]}catch{return say("Could not look that town up just now. Enter its latitude and longitude instead.")}}
+  if(mine!==ask)return;
   if(!k)return say(`Could not find ${t}. Try the nearest larger town, or enter its latitude and longitude instead.`);
   $("town").value=k[0];$("lat").value=+k[1].toFixed(2);$("lon").value=+k[2].toFixed(2);p={name:k[0],lat:k[1],lon:k[2],tz:k[3],zone:"local time there"}}
  else{const a=num($("lat").value,90),o=num($("lon").value,180);if(isNaN(a)||isNaN(o))return say("Enter a town, or a latitude from -90 to 90 and a longitude from -180 to 180.");
-  p={name:`${Math.abs(a)}°${a<0?"S":"N"}, ${Math.abs(o)}°${o<0?"W":"E"}`,lat:a,lon:o,tz:Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/London",zone:"this device's time zone"}}
- p.low=h;put(p);show(p)});
+  say("Finding the local time there…");const z=await zoneAt(a,o);if(mine!==ask)return;
+  p={name:`${Math.abs(a)}°${a<0?"S":"N"}, ${Math.abs(o)}°${o<0?"W":"E"}`,lat:a,lon:o,tz:z[0],zone:z[1]}}
+ p.low=h;put(p);show(p);mark()});
 let was=null;try{was=JSON.parse(localStorage.getItem(SAVE))}catch{}
 if(!(was&&isFinite(was.lat)&&isFinite(was.lon)&&was.name&&was.tz)){const k=known("York");was={name:k[0],lat:k[1],lon:k[2],tz:k[3],zone:"local time there",low:40}}
 $("town").value=/°/.test(was.name)?"":was.name;$("lat").value=+was.lat.toFixed(2);$("lon").value=+was.lon.toFixed(2);$("low").value=was.low||40;was.low=was.low||40;
 show(was);setInterval(()=>show(now),9e5);
+// ---- Map: loaded only when asked for ----
+const LEAF="https://unpkg.com/leaflet@1.9.4/dist/leaflet";
+const add=(tag,o)=>new Promise((ok,no)=>document.head.append(Object.assign(document.createElement(tag),{crossOrigin:"anonymous",onload:ok,onerror:no},o)));
+let map=null,busy=false;
+$("pick").addEventListener("click",async()=>{
+ if(busy)return;const box=$("mapbox"),open=box.hidden,set=o=>{box.hidden=!o;$("pick").textContent=o?"Close the map":"Choose on a map";$("pick").setAttribute("aria-expanded",o)};
+ if(!open)return set(false);
+ busy=true;try{
+  if(!window.L)await Promise.all([add("link",{rel:"stylesheet",href:LEAF+".css",integrity:"sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="}),add("script",{src:LEAF+".js",integrity:"sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="})]);
+ }catch{busy=false;$("state").textContent="Could not load the map just now. Enter a town, or a latitude and longitude instead.";return}
+ busy=false;set(true);
+ if(map){map.invalidateSize();mark();return}
+ const at=()=>[+$("lat").value||0,+$("lon").value||0];
+ map=L.map("map",{worldCopyJump:true}).setView(at(),8);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+ const dot=L.circleMarker(at(),{radius:9,color:"#120709",weight:3,fillColor:"#ff6a4d",fillOpacity:1,interactive:false}).addTo(map);
+ mark=()=>{const p=[now.lat,now.lon];dot.setLatLng(p);if(!map.getBounds().contains(p))map.setView(p)};
+ map.on("click",e=>{const p=e.latlng.wrap();dot.setLatLng(e.latlng);$("town").value="";$("lat").value=+p.lat.toFixed(2);$("lon").value=+p.lng.toFixed(2);$("form").requestSubmit()});
+});
 }
 </script>
 </body>
