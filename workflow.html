@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrophotography workflow</title>
+<meta name="claude:search" content="A read-only guide to an amateur astrophotography workflow, from raw telescope frames to finished picture. It shows a flow chart, seven steps, the order of the PixInsight finish, the standing rules and tips for imaging nights, under a large photo of the Bat and Squid nebulae in red and blue. Also known as a deep-sky image processing guide or checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#120709;--deep:#2b0a0d;--ink:#f8eeec;--soft:#d9bfbb;--red:#ff6a4d;--blue:#6cc0f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Segoe UI",sans-serif;overflow-x:clip;color-scheme:dark}
+.in{max-width:1240px;margin:auto;padding:0 20px}
+header{background:#120709 url(bat-squid.jpg) 50% 45%/cover;min-height:min(76vh,720px);display:flex;align-items:flex-end}
+header .in{width:100%;padding-top:240px;padding-bottom:32px}
+header::before{content:"";position:absolute}
+.top{width:100%;background:linear-gradient(transparent,#120709e6 62%)}
+h1{font-size:clamp(25px,8.4vw,52px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+small{font-size:14px;color:var(--soft)}
+section{padding:52px 0}
+.band{background:var(--deep)}
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:64px 1fr 1fr;gap:4px 24px;padding:20px 0;border-top:1px solid #6b2a2a}
+.steps b{font-size:40px;line-height:1;color:var(--red);font-weight:800}
+.steps p{margin:0}
+.chk{color:var(--blue)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px}
+ol.seq{padding-left:26px;margin:0 0 12px}
+ol.seq li{padding:5px 0}
+ol.seq li::marker{color:var(--red);font-weight:800}
+dl{margin:0}dt{font-weight:600;font-size:18px;margin-top:18px}dt:first-child{margin-top:0}dd{margin:2px 0 0;color:var(--soft)}
+.flow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 44px;margin-top:28px;max-width:860px}
+.flow>*{margin:0;align-self:center}
+.node,.ask,.side{position:relative;padding:14px 18px;border-radius:10px;text-align:center}
+.node{grid-column:1;background:#4a1518}.node strong,.side strong{display:block;font-size:18px;line-height:1.3}
+.node span,.side span{display:block;font-size:15px;line-height:1.45;color:var(--soft)}
+.ask{grid-column:1;border:2px solid var(--blue);border-radius:40px;font-weight:600;padding:12px 28px}
+.side{grid-column:2;border:1px solid #8a4a45}
+.side::before{content:"";position:absolute;right:100%;top:50%;width:44px;border-top:2px solid var(--blue)}
+.go{grid-column:1;justify-self:center;color:var(--blue);font-size:15px;line-height:1;padding:9px 0 9px}
+.go::after{content:"";display:block;width:0;margin:6px auto 0;border:7px solid transparent;border-top-color:var(--blue);border-bottom:0}
+.end{background:var(--red);color:#1d0705}.end span{color:#1d0705}
+footer{padding:24px 0 40px}
+@media(max-width:760px){.steps li{grid-template-columns:48px 1fr}.steps .chk{grid-column:2}.flow{gap:0 20px}.side::before{width:20px}.node,.side{padding:12px 10px}.ask{padding:12px 18px}.two{grid-template-columns:minmax(0,1fr)}section{padding:40px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.menu{position:absolute;z-index:1100;top:16px;left:0;right:0}.menu details{position:relative;width:max-content;max-width:100%}.menu summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:46px;padding:0 16px;font-weight:600;background:#120709;border:1px solid #a8655e;border-radius:6px;cursor:pointer}.menu summary::-webkit-details-marker{display:none}.menu summary::after{content:"";border:6px solid transparent;border-top-color:var(--red);border-bottom:0}.menu [open] summary::after{transform:rotate(180deg)}.menu ul{position:absolute;top:52px;left:0;min-width:100%;width:max-content;max-width:calc(100vw - 40px);margin:0;padding:6px;list-style:none;background:#120709;border:1px solid #a8655e;border-radius:6px}.menu li a{display:block;padding:11px 12px;border-radius:4px;color:var(--ink);text-decoration:none}.menu li a:hover{background:#4a1518}.menu a[aria-current]{color:var(--red);font-weight:600}</style>
+</head>
+<body>
+<nav class="menu" aria-label="Pages"><div class="in"><details><summary>Astrophotography workflow</summary><ul><li><a href="./">What to image</a></li><li><a href="workflow.html" aria-current="page">Astrophotography workflow</a></li><li><a href="pictures.html">4K picture gallery</a></li></ul></details></div></nav>
+<header><div class="top"><div class="in">
+<h1>Astrophotography workflow</h1>
+<p>Every picture passes a flat, a NASA check and a final yes before it counts as finished.</p>
+<small>Pictured: the Bat and Squid nebulae</small>
+</div></div></header>
+<main>
+<section><div class="in">
+<h2>Seven steps from raw frames to finished picture</h2>
+<p>Claude runs the scripts in PixInsight and Affinity. The photographer chooses the target and judges the result.</p>
+<ol class="steps" id="steps"></ol>
+</div></section>
+<section class="band"><div class="in">
+<h2>A picture can turn back at three points</h2>
+<div class="flow">
+<p class="node"><strong>Raw frames</strong><span>Every session of the target; only ever read</span></p>
+<div class="go"></div>
+<p class="ask">Real flat taken?</p>
+<p class="side"><strong>No: make a flat</strong><span>from that night's own frames, then stack</span></p>
+<div class="go">yes</div>
+<p class="node"><strong>Correct and stack</strong><span>Flat applied, poor frames left out</span><span>Lined up, satellite trails removed</span></p>
+<div class="go"></div>
+<p class="node"><strong>Finish in PixInsight</strong><span>Even out the sky glow two ways and pick one</span><span>Sharpen, then lift the stars off</span><span>Remove grain, then brighten</span><span>Balance the colours, put the stars back</span></p>
+<div class="go"></div>
+<p class="ask">Agrees with NASA?</p>
+<p class="side"><strong>No: adjust</strong><span>and finish it again in PixInsight</span></p>
+<div class="go">yes</div>
+<p class="node"><strong>Affinity finish, on a copy</strong><span>A little more clarity, shadow and colour</span><span>Sky, glow, colour strength and stars checked</span></p>
+<div class="go"></div>
+<p class="ask">Final yes?</p>
+<p class="side"><strong>Not yet</strong><span>It is adjusted, or stays in the work folder</span></p>
+<div class="go">yes</div>
+<p class="node end"><strong>Added to the finished pictures</strong><span>TIFF, JPG and TV copy; best TV pictures kept apart</span></p>
+</div>
+</div></section>
+<section><div class="in two">
+<div>
+<h2>Order of the PixInsight finish</h2>
+<p>For gas clouds such as the Rosette, Horsehead and Bubble:</p>
+<ol class="seq">
+<li>Correct the star shapes.</li>
+<li>Even out the sky glow. This is done two ways, with MARS and Gaia sky data and with GradientCorrection, and the better one is chosen by eye.</li>
+<li>Sharpen.</li>
+<li>Separate the stars from the gas.</li>
+<li>Remove grain, and brighten hydrogen and oxygen separately.</li>
+<li>Balance the colours and bring out detail.</li>
+<li>Put the stars back.</li>
+</ol>
+</div>
+<div>
+<h2>Galaxies differ in two ways</h2>
+<p>Galaxies such as M101 and Bode's follow the same order, except that:</p>
+<dl>
+<dt>Colour comes first</dt><dd>It is set from measured star colours before sharpening.</dd>
+<dt>Arms and core are brightened separately</dt><dd>That way the core does not burn out.</dd>
+</dl>
+<h2 style="margin-top:40px">Why the sky step is done twice</h2>
+<p>Neither way is best for every target. In tests, MARS was better on the Bat and Squid but left a false bright band on the Jellyfish, where GradientCorrection was better.</p>
+<p>When choosing, look for false bands, and for faint gas that has gone. MARS has no SII data, so SII always uses GradientCorrection.</p>
+</div>
+</div></section>
+<section class="band"><div class="in">
+<h2>Rules for every target</h2>
+<div class="two">
+<dl>
+<dt>Always use flats</dt><dd>Every session gets one. A flat made from the night's own frames is marked "Good enough to use" or "CHECK THE PICTURE".</dd>
+<dt>Always compare with NASA</dt><dd>This happens before a picture is called finished, where NASA has one of the same target.</dd>
+<dt>Always run the Affinity finish</dt><dd>It is always done on a copy.</dd>
+<dt>Always make both sky versions</dt><dd>The better one is chosen for each target.</dd>
+<dt>Leave out poor frames</dt><dd>That means trailed, cloudy or dewed ones.</dd>
+<dt>Keep the best TV picture of each object</dt><dd>When TV pictures are added, the versions of each object are compared and the best one goes in its own folder. A check looks for new ones every evening.</dd>
+</dl>
+<dl>
+<dt>Never change an original</dt><dd>New versions get new names.</dd>
+<dt>Check colour strength before and after Affinity</dt><dd>On a scale from 0 (grey) to 1 (pure colour), a picture may look garish when its strongest tenth is above 0.75 and more than 1% of it is bright, strong colour. It then gets a calmer version, and the choice is made by eye.</dd>
+<dt>Check for burnt patches before Affinity</dt><dd>Affinity cuts off the brightest colours, so a burnt galaxy core can turn faintly green. A very bright star is fine; a core or gas is eased down in PixInsight first.</dd>
+<dt>Check the stars of every finished picture</dt><dd>Look for green, stretched or burnt-out stars. Green is taken off the stars on a copy, leaving the nebula or galaxy alone. Small stars that crowd the target can be dimmed so it stands out. The choice is made by eye.</dd>
+<dt>Give every JPG a colour label (sRGB)</dt><dd>Screens and programs then show the colours the same way.</dd>
+</dl>
+</div>
+</div></section>
+<section><div class="in">
+<h2>On imaging nights, flats and focus matter most</h2>
+<p>They help more than anything done later.</p>
+<div class="two">
+<dl>
+<dt>Take 20 or more flats</dt><dd>Use the same binning, black level and filter as the night's frames.</dd>
+<dt>Leave the camera alone</dt><dd>Do not turn it or refocus between the frames and the flats.</dd>
+</dl>
+<dl>
+<dt>Plan with a sheet for each night</dt><dd>It gives times for each telescope and leaves gaps for meridian flips.</dd>
+<dt>File flats by telescope and date</dt><dd>Use the date of the frames they belong to.</dd>
+<dt>Check focus in red as well as green and blue</dt><dd>Red was soft on both 2025 M101 nights, so it had to count for much less.</dd>
+</dl>
+</div>
+</div></section>
+</main>
+<footer><div class="in"><small>Workflow as of 31 December 2026</small></div></footer>
+<script>
+{
+const steps=[
+["Gather","List every session of the target, and look for older ready-made stacks.","Which frames are truly unused"],
+["Flats","Give each session its flat. Dust spots are measured from that night's frames.","The \"Good enough to use\" or \"CHECK THE PICTURE\" label"],
+["Stack","Correct the frames with the flat, line them up and combine them. Poor ones are left out and satellite trails removed.","Grain, and star size in each colour"],
+["Finish","Plate solve the stack (match it to its place in the sky), then turn it into a picture in PixInsight, with BlurXTerminator, StarXTerminator and NoiseXTerminator.","The two sky versions side by side, old and new side by side, zoomed in, and colour strength"],
+["NASA","Line the picture up with NASA's published one.","Shapes, colours and colour strength"],
+["Affinity","Clarity 25%, shadows +20%, highlights −15%, vibrance 40% (none if the colour is already strong), black level 1% (0.3–0.5% for very dark pictures).","At most 5% newly black; sky and corners at most 1 step brighter out of 255; colour not garish; no green, stretched or burnt-out stars"],
+["Save","After a yes, add a TIFF, a JPG and a 4096 × 2160 TV copy to the finished pictures. The best TV picture of each object is kept in its own folder.","Nothing already there changed"]];
+document.getElementById("steps").innerHTML=steps.map((s,i)=>`<li><b>${i+1}</b><div><h3>${s[0]}</h3><p>${s[1]}</p></div><p class="chk">Checked: ${s[2]}</p></li>`).join("");
+}
+</script>
+<script>{const d=document.querySelector(".menu details");addEventListener("click",e=>{if(!d.contains(e.target))d.open=false});d.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.open){d.open=false;d.firstElementChild.focus()}})}</script>
+</body>
+</html>
