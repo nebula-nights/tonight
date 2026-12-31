@@ -72,7 +72,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <label>Longitude<input id="lon" inputmode="text" autocomplete="off" placeholder="-1.08"></label>
 <label>Lowest height (°)<input id="low" inputmode="numeric" autocomplete="off" value="40"></label>
 <label>Night starting on<input id="date" type="date"></label>
-<div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button> <button type="button" class="alt" id="today" hidden>Back to tonight</button></div>
+<div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="fresh" hidden>Update weather</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button> <button type="button" class="alt" id="today" hidden>Back to tonight</button></div>
 </form>
 <datalist id="towns"></datalist>
 <div id="mapbox" hidden><p>Click or tap where you image from. Drag to move the map.</p><div id="map" role="application" aria-label="Map for choosing your location"></div></div>
@@ -242,13 +242,13 @@ const drawLine=(v,c)=>{const pos=h=>h/v.span*100;
  +v.bars.map(([n,b,f])=>`<b>${esc(n)}</b><div class="bar">${b.map(([t,a,z,k])=>`<span class="${k}" title="${esc(t)}" style="left:${pos(a)}%;width:${pos(z)-pos(a)}%">${t}</span>`).join("")}${f.map(x=>`<i style="left:${pos(x)}%"></i>`).join("")}</div>`).join("")
  +`<b></b><div class="hrs">${v.labels.map((t,i)=>`<span style="left:${pos(i*2)}%">${t}</span>`).join("")}</div>`};
 const drawTab=v=>{$("tab").innerHTML=!v.plan.length?"<p>No telescope is ticked. Tick at least one under What are you imaging with?</p>":v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:`<p>No planned target fits here ${when()}.</p>`)).join("")};
-let turn=0,now=null,ask=0;
+let turn=0,now=null,ask=0,cur=null,look=0,checking=false;
 const dayText=t=>new Date(t).toISOString().slice(0,10);
 const setNight=p=>{const e=evening(p.tz,Date.now()),d=$("date");if(night<=e)night=null;d.min=dayText(e);d.max=dayText(e+730*864e5);if(night||document.activeElement!==d)d.value=dayText(night||e);
  $("today").hidden=!night;$("title").textContent=night?"What to image":"What to image tonight";$("which").textContent=night?"Tick the telescopes you are using that night at this place.":"Tick the telescopes you are using tonight at this place.";return night?Math.round((night-e)/864e5):0};
 const show=async p=>{
  now=p;const me=++turn,q=ask,tell=x=>{if(q===ask)$("state").textContent=x},ahead=setNight(p),v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
- tickKit();
+ cur=null;$("fresh").hidden=true;tickKit();
  $("day").textContent=`${v.day}, planned for ${p.name}.`;$("plan").hidden=!v.dark;
  $("sky").replaceChildren(...line("Checking","Reading the light pollution atlas…"));
  sky(p).then(s=>{if(me!==turn)return;if(!s)return $("sky").replaceChildren(...line("Not covered","The atlas does not reach this far north or south."));
@@ -263,10 +263,18 @@ const show=async p=>{
  else{$("back").replaceChildren(...v.plan.flatMap(x=>x.back?line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`):line(x.n,`No other target on the list fits here ${when()}.`)));
  $("flats").replaceChildren(...v.plan.filter(x=>x.filters.length).flatMap(x=>line(x.n,x.filters.join(", "))))}
  if(ahead>13){$("wx").replaceChildren(...line("Too far ahead","Forecasts reach 13 nights ahead. The targets, times and Moon above do not depend on the weather."));$("state").textContent=say+" No weather forecast that far ahead yet.";return}
- $("state").textContent=say+" Checking the latest forecast…";$("wx").replaceChildren(...line("Checking","Getting the latest forecast…"));
- try{const f=await forecast(p,v);if(me!==turn)return;drawLine(v,f.c);$("best").textContent=f.best+" "+v.moon;if(ahead>4)f.w.unshift(["Early forecast",`This is ${ahead} nights ahead, so expect it to change. Look again nearer the time.`]);$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));tell(say+` Forecast checked at ${clock(Date.now())}.`)}
- catch{if(me!==turn)return;$("wx").replaceChildren(...line("Not available just now","Could not get a forecast. It will try again in 15 minutes."));tell(say+" Could not get the latest forecast.")}
+ cur={p,v,say,ahead,at:""};$("fresh").hidden=false;$("wx").replaceChildren(...line("Checking","Getting the latest forecast…"));
+ await weather(false)
 };
+// The button updates only the forecast; if that fails, the last forecast stays on show
+const weather=async asked=>{
+ const w=cur,q=ask,n=++look,old=()=>w!==cur||n!==look,tell=x=>{if(q===ask)$("state").textContent=x};checking=true;
+ $("state").textContent=w.say+" Checking the latest forecast…";
+ try{const f=await forecast(w.p,w.v);if(old())return;drawLine(w.v,f.c);$("best").textContent=f.best+" "+w.v.moon;if(w.ahead>4)f.w.unshift(["Early forecast",`This is ${w.ahead} nights ahead, so expect it to change. Look again nearer the time.`]);$("wx").replaceChildren(...f.w.flatMap(x=>line(...x)));w.at=clock(Date.now());tell(w.say+` Forecast ${asked?"updated":"checked"} at ${w.at}.`)}
+ catch{if(old())return;if(w.at)tell(w.say+` Could not update the weather. Still showing the forecast from ${w.at}.`);else{$("wx").replaceChildren(...line("Not available just now","Could not get a forecast. It will try again in 15 minutes."));tell(w.say+" Could not get the latest forecast.")}}
+ finally{if(n===look)checking=false}
+};
+$("fresh").addEventListener("click",()=>{if(!cur||checking)return;if(dayText(evening(now.tz,Date.now()))!==$("date").min)show(now);else weather(true)});
 // ---- Location box ----
 const SAVE="imaging-place",put=p=>{try{localStorage.setItem(SAVE,JSON.stringify(p))}catch{}};
 $("towns").replaceChildren(...PLACES.map(p=>{const o=document.createElement("option");o.value=p[0];return o}));
