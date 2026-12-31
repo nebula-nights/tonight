@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What to image tonight</title>
-<meta name="description" content="An astrophotography plan for tonight, for any location: targets and times for three telescopes, the cloud forecast and how dark the sky is.">
+<meta name="description" content="An astrophotography plan for tonight, for any location: targets and times for your own telescopes, the cloud forecast and how dark the sky is.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#120709;--deep:#2b0a0d;--ink:#f8eeec;--soft:#d9bfbb;--red:#ff6a4d;--blue:#6cc0f5;--rule:#6b2a2a}
@@ -52,7 +52,7 @@ a{color:var(--blue)}
 footer{padding:24px 0 40px}
 @media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}section{padding:38px 0}.two{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr);gap:4px}.bar,.cloud{margin-bottom:10px}.bar span{font-size:12px;padding:0 0 0 3px}.cloud div{font-size:0}.hrs span:nth-child(even){display:none}
 thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10px 0}td{display:block;border:0;padding:1px 0}}
-#map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#mapbox{margin-top:16px}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#map{height:340px}}</style>
+#map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#mapbox{margin-top:16px}#gear{margin-top:44px}#kitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:18px 0}#kit{display:block}.rig{border:1px solid var(--rule);border-radius:6px;padding:8px 18px 18px;margin:0 0 20px}.rig legend{font-weight:800;font-size:20px;padding:0 8px;margin-left:-8px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}select{display:block;width:100%;height:46px;margin-top:4px;padding:0 8px;font:16px Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}.cap{font-weight:600;margin:16px 0 0}.ticks{display:flex;flex-wrap:wrap;gap:0 24px}#kit .ticks label{display:flex;min-height:44px;font-weight:400;cursor:pointer}#kit .ticks input{width:22px;height:22px;margin:0;padding:0}.fov{color:var(--blue);font-weight:600;margin:6px 0 12px}#kitstate{color:var(--blue);font-weight:600;margin:16px 0 0}#kitstate:empty{display:none}#linkbox{display:block;margin-top:16px;font-weight:600}#link{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Archivo,sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}.line b,.rig legend,#kitlist dt,h3{overflow-wrap:anywhere}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#map{height:340px}.cells{grid-template-columns:1fr 1fr}.cells label:has([data-q=z]){grid-column:1/-1}.rig{padding:8px 12px 14px}}</style>
 </head>
 <body>
 <header><div class="top"><div class="in">
@@ -76,12 +76,24 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <div id="mapbox" hidden><p>Click or tap where you image from. Drag to move the map.</p><div id="map" role="application" aria-label="Map for choosing your location"></div></div>
 <p><small>West of Greenwich is a minus longitude, and south of the equator is a minus latitude.</small></p>
 <p id="state" role="status"></p>
+<div id="gear">
+<h2>What are you imaging with?</h2>
+<p>The page picks targets that suit each telescope, camera and filter. It opens with an example set. Your own is saved on this device, so there is no account to make.</p>
+<dl id="kitlist"></dl>
+<div class="btn"><button type="button" class="alt" id="editkit" aria-expanded="false" aria-controls="kit">Change equipment</button><button type="button" class="alt" id="share">Copy to another device</button></div>
+<form id="kit" hidden novalidate>
+<div id="rigs"></div>
+<div class="btn"><button>Save equipment</button><button type="button" class="alt" id="more">Add a telescope</button><button type="button" class="alt" id="example">Use the example set</button></div>
+</form>
+<label id="linkbox" hidden>Your equipment link<input id="link" readonly></label>
+<p id="kitstate" role="status"></p>
+</div>
 </div></section>
 <div id="plan">
 <section><div class="in">
 <h2>The night at a glance</h2>
 <div class="line" id="line"></div>
-<p><small>Cloud is the middle value of up to five forecasts: brighter blue means clearer. White marks are meridian flips. Paler bars are Ha, which can be shot with the Moon up.</small></p>
+<p><small>Cloud is the middle value of up to five forecasts: brighter blue means clearer. White marks are meridian flips. Paler bars can be shot with the Moon up.</small></p>
 </div></section>
 <section class="band"><div class="in">
 <h2>Timetable for each telescope</h2>
@@ -99,7 +111,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <p style="margin-top:12px">Do not turn the camera or change focus between the last frames and the flats.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Map by <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, loaded only if you open it. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data.</small></div></footer>
+<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Map by <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, loaded only if you open it. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data. Your equipment stays on your device.</small></div></footer>
 <noscript>This page needs JavaScript turned on.</noscript>
 <script>
 {
@@ -123,6 +135,30 @@ const POOL=[["Takahashi",[["Soul",[OIII],3.2],["Spaghetti",[OIII],4],["Heart",[O
 ["Dall-Kirkham",[["Pacman",[O2],4.7],["Cigar",[L2,H2],7],["Little Dumbbell",[O2],5],["Bow Tie",[O2],5],["M106",[L2],5]]],
 ["Sharpstar",[["Hidden Galaxy",[UV],4.35],["M106",[UV],5],["Pleiades",[UV],4],["Sunflower",[UV],5],["Black Eye",[UV],4],["Hercules Cluster",[UV],5]]]];
 const STEP=3e5;
+// ---- Equipment: each telescope is {n: name, f: focal length mm, s: sensor mm, c: camera, k: filters, e: [narrowband, colour] seconds, m: meridian flip} ----
+const MORE=[["Orion Nebula","M42",5.588,-5.39,"e",65.0],["Horsehead","IC 434",5.683,-2.46,"e",60.0],["Jellyfish","IC 443",6.283,22.5,"e",50.0],["Cone","NGC 2264",6.683,9.9,"e",40.0],["Monkey Head","NGC 2174",6.157,20.5,"e",40.0],["Flaming Star","IC 405",5.27,34.35,"e",37.0],["Tadpoles","IC 410",5.378,33.4,"e",40.0],["Crab","M1",5.575,22.01,"e",7.0],["Seagull","IC 2177",7.07,-10.5,"e",120.0],["Thor's Helmet","NGC 2359",7.308,-13.2,"e",10.0],["Medusa","PN A66 21",7.484,13.25,"e",11.0],["Eskimo","NGC 2392",7.486,20.91,"e",1.0],["Owl","M97",11.247,55.02,"e",3.4],["North America","NGC 7000",20.98,44.3,"e",120.0],["Pelican","IC 5070",20.85,44.35,"e",60.0],["Crescent","NGC 6888",20.2,38.35,"e",18.0],["Sadr region","IC 1318",20.37,40.26,"e",100.0],["Tulip","Sh2-101",19.997,35.27,"e",16.0],["Cocoon","IC 5146",21.89,47.27,"e",12.0],["Elephant's Trunk","IC 1396",21.65,57.5,"e",170.0],["Bubble","NGC 7635",23.347,61.2,"e",15.0],["Cave","Sh2-155",22.95,62.6,"e",50.0],["Dumbbell","M27",19.994,22.72,"e",8.0],["Ring","M57",18.893,33.03,"e",1.4],["Helix","NGC 7293",22.494,-20.84,"e",25.0],["Lagoon","M8",18.06,-24.38,"e",90.0],["Trifid","M20",18.04,-22.97,"e",28.0],["Eagle","M16",18.313,-13.8,"e",35.0],["Swan","M17",18.347,-16.17,"e",20.0],["Cat's Paw","NGC 6334",17.34,-35.9,"e",40.0],["Carina","NGC 3372",10.752,-59.87,"e",120.0],["Tarantula","NGC 2070",5.645,-69.1,"e",30.0],["Running Chicken","IC 2944",11.6,-63.2,"e",60.0],["Iris","NGC 7023",21.02,68.17,"r",18.0],["M78","M78",5.779,0.05,"r",10.0],["Witch Head","IC 2118",5.07,-7.2,"r",180.0],["Rho Ophiuchi","IC 4604",16.426,-23.44,"r",180.0],["Triangulum","M33",1.564,30.66,"g",70.0],["Whirlpool","M51",13.498,47.2,"g",11.0],["Pinwheel","M101",14.053,54.35,"g",29.0],["Bode's Galaxy","M81",9.926,69.07,"g",27.0],["Leo Triplet","M66",11.338,12.99,"g",45.0],["Needle","NGC 4565",12.606,25.99,"g",16.0],["Whale","NGC 4631",12.702,32.54,"g",15.0],["Fireworks","NGC 6946",20.581,60.15,"g",11.0],["Deer Lick","NGC 7331",22.618,34.42,"g",10.0],["Sculptor Galaxy","NGC 253",0.793,-25.29,"g",27.0],["NGC 2403","NGC 2403",7.614,65.6,"g",22.0],["Silver Sliver","NGC 891",2.376,42.35,"g",13.0],["Sombrero","M104",12.666,-11.62,"g",9.0],["Southern Pinwheel","M83",13.617,-29.87,"g",13.0],["Centaurus A","NGC 5128",13.424,-43.02,"g",26.0],["NGC 1365","NGC 1365",3.56,-36.14,"g",11.0],["Double Cluster","NGC 869",2.33,57.13,"m",60.0],["Beehive","M44",8.673,19.67,"m",95.0],["M35","M35",6.148,24.34,"m",28.0],["M37","M37",5.872,32.55,"m",24.0],["M3","M3",13.703,28.38,"m",18.0],["M5","M5",15.309,2.08,"m",20.0],["M15","M15",21.5,12.17,"m",18.0],["M22","M22",18.607,-23.9,"m",30.0],["M92","M92",17.285,43.14,"m",14.0],["Wild Duck","M11",18.851,-6.27,"m",14.0],["Omega Centauri","NGC 5139",13.446,-47.48,"m",45.0],["47 Tucanae","NGC 104",0.402,-72.08,"m",40.0]],TYPE={"Soul":["e",150],"Heart":["e",150],"Pacman":["e",35],"Bow Tie":["e",1],"Little Dumbbell":["e",3],"Wizard":["e",25],"Spaghetti":["e",180],"California":["e",145],"Hidden Galaxy":["g",21],"Cigar":["g",11],"Andromeda":["g",180],"Pleiades":["r",110],"M106":["g",19],"Rosette":["e",80],"Bat":["e",120],"Veil":["e",60],"Markarian's Chain":["g",90],"Hercules Cluster":["m",20],"Sunflower":["g",12],"Black Eye":["g",10]};
+for(const[n,c,ra,de,t,z]of MORE){OB[n]=[ra,de,c===n?"":c];TYPE[n]=[t,z]}
+const APSC=[23.5,15.7],MONO=["L","RGB","Ha","OIII","SII"],COLOUR=["UV","DUAL"];
+const EXAMPLE=[{n:"Takahashi",f:328,s:APSC,c:"mono",k:MONO,e:[300,120],m:1},{n:"Dall-Kirkham",f:1680,s:APSC,c:"mono",k:MONO,e:[300,180],m:1},{n:"Sharpstar",f:678,s:APSC,c:"colour",k:COLOUR,e:[300,240],m:1}];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// Accept only sensible values, whether typed, saved earlier or from a link
+const tidy=l=>{if(!Array.isArray(l)||!l.length||l.length>6)return null;const o=[];
+ for(const r of l){if(!r||!Array.isArray(r.s)||!Array.isArray(r.k)||!Array.isArray(r.e))return null;const c=r.c==="mono"?"mono":"colour",x={n:String(r.n||"").trim().slice(0,24)||`Telescope ${o.length+1}`,f:+r.f,s:[+r.s[0],+r.s[1]],c,k:(c==="mono"?MONO:COLOUR).filter(k=>r.k.includes(k)),e:[+r.e[0],+r.e[1]],m:r.m?1:0};
+  if(!(x.f>=10&&x.f<=20000&&x.s.every(n=>n>=1&&n<=100)&&x.e.every(n=>n>=1&&n<=3600))||c==="mono"&&!x.k.length)return null;o.push(x)}return o};
+const field=r=>r.s.map(s=>2*Math.atan(s/2/r.f)/R),shape=r=>field(r).map(d=>d>=1?d.toFixed(1)+"°":Math.round(d*60)+"′").join(" by ");
+let kit=EXAMPLE;
+// Which filters suit each kind of target, in order: the first one the sky allows is used
+const filtersFor=r=>{const has=k=>r.k.includes(k),nb=`, ${r.e[0]} s`,bb=`, ${r.e[1]} s`,mono=r.c==="mono",g=[],m=[],e=[];
+ const wide=mono?[has("L")&&"L",has("RGB")&&"red, green and blue"].filter(Boolean).join(", ").replace(/^r/,"R"):has("UV")?"UV/IR cut":"No filter";
+ if(wide){g.push([wide+bb,"c"]);m.push([wide+bb,"m"])}
+ if(mono){const o=["OIII","SII"].filter(has).join(" and ");if(o)e.push([o+nb,"o"]);if(has("Ha"))e.push(["Ha"+nb,"h"])}else if(has("DUAL"))e.push(["Dual-band"+nb,"h"]);
+ return{e:e.length?e:g,g,r:g,m}};
+// Targets that suit a telescope tonight, best first: how well each fills the picture, then hours available and height
+const HAND=4.5,poolFor=(r,S,fit,up,ha,taken)=>{const F=filtersFor(r),short=Math.min(...field(r))*60;
+ return Object.keys(OB).filter(n=>!taken.has(n)&&F[TYPE[n][0]].length).map(n=>{const q=TYPE[n][1]/short,o=[n,F[TYPE[n][0]],HAND];if(q<.06||q>1.4)return null;
+  let h=0,top=0;for(const x of S)if(ha(n,x.t)<HAND*15.04&&fit(o,x)){h+=STEP/36e5;top=Math.max(top,up(n,x.t))}
+  return h<1?null:[o,Math.min(1,q/.35,(1.5-q)/.6)*Math.min(1,h/4)*(.6+top/225)]}).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const clock=(t,tz)=>{const x=new Date(t).toLocaleTimeString("en-GB",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:tz}).toLowerCase().replace(/\s/g,"").replace(/^0/,"12");return x==="12:00am"?"midnight":x==="12:00pm"?"noon":x.replace(":00","")};
 const range=(a,b,tz)=>`${clock(a,tz)} to ${clock(b,tz)}`;
 // The evening that "tonight" means at a place: before 8am it is still the night before
@@ -130,25 +166,27 @@ const evening=(tz,now)=>{const o={};for(const x of new Intl.DateTimeFormat("en-G
 const make=(p,now)=>{
  const eve=evening(p.tz,now),mid=Math.round((eve+864e5-p.lon/15*36e5)/STEP)*STEP,S=[];for(let t=mid-12*36e5;t<=mid+12*36e5;t+=STEP)S.push({t,sun:sunHigh(t,p),moon:moonHigh(t,p)});
  const day=new Date(eve).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).replace(",","");
- const allow=(k,x)=>k==="c"?x.sun<-18&&x.moon<-.8:k==="o"?x.sun<-12&&x.moon<-.8:x.sun<-12;
+ const allow=(k,x)=>k==="c"?x.sun<-18&&x.moon<-.8:k==="o"?x.sun<-12&&x.moon<-.8:k==="m"?x.sun<-15:x.sun<-12;
  const up=(n,t)=>high(OB[n][0]*15,OB[n][1],t,p),ha=(n,t)=>((lst(t,p.lon)-OB[n][0]*15)%360+540)%360-180;
  const naut=S.filter(x=>x.sun<-12),astro=S.filter(x=>x.sun<-18);
  if(!naut.length)return{day,dark:false};
  const fit=(o,x)=>{if(up(o[0],x.t)<p.low)return null;const f=o[1].find(f=>allow(f[1],x));return f?[o[0],f]:null};
  const blocks=pick=>{const o=[];for(const x of S){const c=pick(x),l=o[o.length-1];if(!c)continue;if(l&&l.n===c[0]&&l.f===c[1]&&l.z===x.t-STEP)l.z=x.t;else o.push({n:c[0],f:c[1],a:x.t,z:x.t})}
   o.forEach((b,i)=>{if(i&&b.a-o[i-1].z<=2*STEP)b.a=o[i-1].z+2*STEP});return o.filter(b=>b.z-b.a>=18e5)};
- const plan=POOL.map(([n,pool])=>{let cur=null;const done=new Set();
+ const taken=new Set();
+ const plan=kit.map(rig=>{const n=rig.n,ex=EXAMPLE.findIndex(e=>same(e,rig)),pool=ex<0?poolFor(rig,S,fit,up,ha,taken):POOL[ex][1];let cur=null;const done=new Set();
   const bl=blocks(x=>{const ok=o=>fit(o,x)&&ha(o[0],x.t)<o[2]*15.04;
    if(cur&&!ok(cur)){done.add(cur[0]);cur=null}
    if(!cur)cur=pool.find(o=>!done.has(o[0])&&ok(o))||null;
    return cur?fit(cur,x):null});
   const rows=[],flips=[],bars=[];
-  for(const b of bl){let c=null;for(let t=b.a;t<b.z;t+=6e4)if(ha(b.n,t)<0&&ha(b.n,t+6e4)>=0&&ha(b.n,t)>-90)c=t+6e4;
+  for(const b of bl){let c=null;if(rig.m)for(let t=b.a;t<b.z;t+=6e4)if(ha(b.n,t)<0&&ha(b.n,t+6e4)>=0&&ha(b.n,t)>-90)c=t+6e4;
    const full=b.n+(OB[b.n][2]?` (${OB[b.n][2]})`:""),row=(a,z)=>{if(z-a>=3e5)rows.push([range(a,z,p.tz),full,b.f[0],`${Math.round(up(b.n,a))}° to ${Math.round(up(b.n,z))}°`])};
    if(c){const x=Math.max(b.a,c-3e5),y=Math.min(b.z,c+9e5);row(b.a,x);rows.push([range(x,y,p.tz),`Meridian flip, crosses at ${clock(c,p.tz)}`]);row(y,b.z);flips.push(c)}else row(b.a,b.z);
-   bars.push([b.n+(b.n==="Cigar"?(b.f===H2?" Ha":" L"):""),b.a,b.z,b.f[1]==="h"?"ha":""])}
+   bars.push([b.n+(b.f===H2?" Ha":b.f===L2&&b.n==="Cigar"?" L":bl.some(o=>o.n===b.n&&o.f!==b.f)?" "+b.f[0].replace(/, \d.*$/,""):""),b.a,b.z,/[hm]/.test(b.f[1])?"ha":""])}
   const used=bl.map(b=>b.n);
-  const back=pool.filter(o=>!used.includes(o[0])).map(o=>blocks(x=>fit(o,x)).sort((a,b)=>(b.z-b.a)-(a.z-a.a))[0]).filter(b=>b&&b.z-b.a>=36e5).sort((a,b)=>(b.z-b.a)-(a.z-a.a))[0];
+  const spare=pool.filter(o=>!used.includes(o[0])).map(o=>blocks(x=>fit(o,x)).sort((a,b)=>(b.z-b.a)-(a.z-a.a))[0]).filter(b=>b&&b.z-b.a>=36e5),back=(ex<0?spare:spare.sort((a,b)=>(b.z-b.a)-(a.z-a.a)))[0];
+  for(const u of used)taken.add(u);if(back)taken.add(back.n);
   return{n,rows,flips,bars,back,filters:[...new Set(bl.map(b=>b.f[0].replace(/, \d.*$/,"")))]}});
  const o={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:p.tz,minute:"numeric"}).formatToParts(naut[0].t))o[x.type]=x.value;
  const a=naut[0].t,start=a-(+o.minute)*6e4,end=naut[naut.length-1].t,span=Math.max(2,Math.ceil((end-start)/36e5)),hr=t=>(t-start)/36e5;
@@ -190,9 +228,9 @@ const ATLAS=2025;
 const line=(dt,dd)=>{const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=dt;b.textContent=dd;return[a,b]};
 const drawLine=(v,c)=>{const pos=h=>h/v.span*100;
  $("line").innerHTML=(c?`<b>Cloud</b><div class="cloud" style="grid-template-columns:repeat(${v.span},1fr)">${c.map(c=>`<div style="background:rgb(108 192 245/${(.08+.92*(1-c/100)).toFixed(2)});color:${c<50?"#1d0705":"#f8eeec"}">${+c}%</div>`).join("")}</div>`:"")
- +v.bars.map(([n,b,f])=>`<b>${n}</b><div class="bar">${b.map(([t,a,z,k])=>`<span class="${k}" title="${t}" style="left:${pos(a)}%;width:${pos(z)-pos(a)}%">${t}</span>`).join("")}${f.map(x=>`<i style="left:${pos(x)}%"></i>`).join("")}</div>`).join("")
+ +v.bars.map(([n,b,f])=>`<b>${esc(n)}</b><div class="bar">${b.map(([t,a,z,k])=>`<span class="${k}" title="${esc(t)}" style="left:${pos(a)}%;width:${pos(z)-pos(a)}%">${t}</span>`).join("")}${f.map(x=>`<i style="left:${pos(x)}%"></i>`).join("")}</div>`).join("")
  +`<b></b><div class="hrs">${v.labels.map((t,i)=>`<span style="left:${pos(i*2)}%">${t}</span>`).join("")}</div>`};
-const drawTab=v=>{$("tab").innerHTML=v.plan.map(x=>`<h3>${x.n}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:"<p>No planned target fits here tonight.</p>")).join("")};
+const drawTab=v=>{$("tab").innerHTML=v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:"<p>No planned target fits here tonight.</p>")).join("")};
 let turn=0,now=null,ask=0;
 const show=async p=>{
  now=p;const me=++turn,q=ask,tell=x=>{if(q===ask)$("state").textContent=x},v=make(p,Date.now()),say=`Showing ${p.name}. Times are in ${p.zone}.`;
@@ -205,7 +243,7 @@ const show=async p=>{
  }).catch(()=>{if(me===turn)$("sky").replaceChildren(...line("Not available just now","Could not read the light pollution atlas."))});
  if(!v.dark){$("best").textContent=`It does not get dark enough at ${p.name} tonight for this plan.`;for(const i of["back","flats","wx"])$(i).replaceChildren(...line("Nothing to plan tonight","The nights here are too light at this time of year."));$("state").textContent=say;return}
  drawLine(v,null);drawTab(v);$("best").textContent=v.any?v.moon:`None of the planned targets fits: they need to be above ${p.low}° in a dark enough sky. ${v.moon}`;
- $("dark").textContent=`Narrowband can run from about ${range(...v.naut,p.tz)}`+(v.astro?`, and colour and L from about ${range(...v.astro,p.tz)}, when the Moon is down.`:". It does not get fully dark for colour.")+" At each flip, re-centre, check focus and restart guiding.";
+ $("dark").textContent=`Narrowband can run from about ${range(...v.naut,p.tz)}`+(v.astro?`, and colour and L from about ${range(...v.astro,p.tz)}, when the Moon is down.`:". It does not get fully dark for colour.")+(v.plan.some(x=>x.flips.length)?" At each flip, re-centre, check focus and restart guiding.":"");
  $("back").replaceChildren(...v.plan.flatMap(x=>x.back?line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`):line(x.n,"No other target on the list fits here tonight.")));
  $("flats").replaceChildren(...v.plan.filter(x=>x.filters.length).flatMap(x=>line(x.n,x.filters.join(", "))));
  $("state").textContent=say+" Checking the latest forecast…";$("wx").replaceChildren(...line("Checking","Getting the latest forecast…"));
@@ -235,6 +273,50 @@ $("form").addEventListener("submit",async e=>{
   say("Finding the local time there…");const z=await zoneAt(a,o);if(mine!==ask)return;
   p={name:`${Math.abs(a)}°${a<0?"S":"N"}, ${Math.abs(o)}°${o<0?"W":"E"}`,lat:a,lon:o,tz:z[0],zone:z[1]}}
  p.low=h;put(p);show(p);mark()});
+// ---- Equipment box: saved only on this device ----
+const KIT="imaging-equipment",SIZES=[["Full frame",36,24],["APS-C",...APSC],["Four Thirds",17.3,13],["1 inch",13.2,8.8],["1 inch square (533)",11.3,11.3],["1/1.2 inch (585)",11.2,6.3],["1/1.8 inch (678)",7.7,4.3],["1/2.8 inch (462, 662)",5.6,3.2],["Medium format",44,33]];
+const NAMES={L:"L",RGB:"RGB",Ha:"Ha",OIII:"OIII",SII:"SII",UV:"UV/IR cut",DUAL:"Dual-band"},tellKit=t=>{$("kitstate").textContent=t};
+const listKit=()=>{$("kitlist").replaceChildren(...kit.map(r=>{const d=document.createElement("div");d.append(...line(r.n,`${r.f} mm, ${r.c==="mono"?"mono":"colour"} camera. Field of view ${shape(r)}. ${r.k.length?"Filters: "+r.k.map(k=>NAMES[k]).join(", "):"No filters"}.`));return d}))};
+const card=r=>{const d=document.createElement("fieldset"),i=SIZES.findIndex(z=>z[1]===r.s[0]&&z[2]===r.s[1]);d.className="rig";
+ const ticks=(c,l)=>`<div class="ticks" data-c="${c}">${l.map(k=>`<label><input type="checkbox" value="${k}"${r.k.includes(k)?" checked":""}>${NAMES[k]}</label>`).join("")}</div>`;
+ d.innerHTML=`<legend></legend><div class="cells">
+<label>Telescope name<input data-q="n" maxlength="24" value="${esc(r.n)}"></label>
+<label>Focal length (mm)<input data-q="f" inputmode="decimal" value="${r.f||""}"></label>
+<label>Camera<select data-q="c"><option value="colour">Colour</option><option value="mono"${r.c==="mono"?" selected":""}>Mono</option></select></label>
+<label>Sensor size<select data-q="z">${SIZES.map((z,j)=>`<option value="${j}"${j===i?" selected":""}>${z[0]}, ${z[1]} × ${z[2]} mm</option>`).join("")}<option value="own"${i<0?" selected":""}>Enter my own size</option></select></label>
+<label class="own">Sensor width (mm)<input data-q="w" inputmode="decimal" value="${r.s[0]}"></label><label class="own">Sensor height (mm)<input data-q="h" inputmode="decimal" value="${r.s[1]}"></label>
+<label>Narrowband exposure (s)<input data-q="a" inputmode="numeric" value="${r.e[0]}"></label><label>Colour exposure (s)<input data-q="b" inputmode="numeric" value="${r.e[1]}"></label></div>
+<p class="cap">Filters</p>${ticks("mono",MONO)}${ticks("colour",COLOUR)}
+<div class="ticks"><label><input type="checkbox" data-q="m"${r.m?" checked":""}>The mount needs a meridian flip</label></div>
+<p class="fov"></p><button type="button" class="alt" data-q="x">Remove this telescope</button>`;
+ const q=k=>d.querySelector(`[data-q="${k}"]`);
+ d.read=()=>{const z=SIZES[q("z").value],c=q("c").value,n=k=>+q(k).value.trim().replace(",",".");return{n:q("n").value,f:n("f"),s:z?[z[1],z[2]]:[n("w"),n("h")],c,k:[...d.querySelectorAll(`[data-c="${c}"] input:checked`)].map(x=>x.value),e:[n("a"),n("b")],m:q("m").checked?1:0}};
+ d.fault=()=>{const r=d.read(),who=r.n.trim()||"this telescope",no=(k,t)=>[q(k),t];
+  if(!(r.f>=10&&r.f<=20000))return no("f",`Enter a focal length from 10 to 20000 mm for ${who}.`);
+  if(!r.s.every(n=>n>=1&&n<=100))return no(r.s[0]>=1&&r.s[0]<=100?"h":"w",`Enter a sensor size from 1 to 100 mm for ${who}.`);
+  for(const[k,v]of[["a",r.e[0]],["b",r.e[1]]])if(!(v>=1&&v<=3600))return no(k,`Enter an exposure from 1 to 3600 seconds for ${who}.`);
+  if(r.c==="mono"&&!r.k.length)return[d.querySelector('[data-c="mono"] input'),`Tick at least one filter for ${who}.`];return null};
+ d.fresh=()=>{const r=d.read(),t=tidy([r]);for(const x of d.querySelectorAll("[data-c]"))x.hidden=x.dataset.c!==r.c;for(const x of d.querySelectorAll(".own"))x.hidden=q("z").value!=="own";
+  d.querySelector("legend").textContent=r.n.trim()||"New telescope";d.querySelector(".fov").textContent=t?`Field of view ${shape(t[0])}.`:""};
+ d.addEventListener("input",d.fresh);q("x").addEventListener("click",()=>{d.remove();count();$("more").focus()});d.fresh();return d};
+const count=()=>{const n=$("rigs").children.length;$("more").hidden=n>=6;for(const b of $("rigs").querySelectorAll('[data-q="x"]'))b.hidden=n<2};
+const openKit=o=>{$("kit").hidden=!o;$("editkit").textContent=o?"Close without saving":"Change equipment";$("editkit").setAttribute("aria-expanded",o);if(o){$("rigs").replaceChildren(...kit.map(card));count()}};
+const useKit=k=>{kit=k;listKit();if(now){ask++;show(now)}};
+$("editkit").addEventListener("click",()=>{tellKit("");openKit($("kit").hidden)});
+$("more").addEventListener("click",()=>{const c=card({n:"",f:"",s:APSC,c:"colour",k:["UV"],e:[300,120],m:1});$("rigs").append(c);count();c.querySelector("input").focus()});
+const keep=k=>{try{localStorage.setItem(KIT,JSON.stringify(k));return true}catch{return false}};
+$("kit").addEventListener("submit",e=>{e.preventDefault();const l=[...$("rigs").children];for(const d of l){const f=d.fault();if(f){tellKit(f[1]);f[0].focus();return}}
+ const k=tidy(l.map(d=>d.read()));if(!k)return tellKit("Check the equipment details and try again.");
+ const ok=keep(k);useKit(k);openKit(false);$("editkit").focus();tellKit(ok?"Equipment saved on this device.":"Using this equipment now, but this browser would not save it.")});
+$("example").addEventListener("click",()=>{try{localStorage.removeItem(KIT)}catch{}useKit(EXAMPLE);openKit(false);$("editkit").focus();tellKit("Back to the example equipment.")});
+$("share").addEventListener("click",async()=>{const u=location.href.split("#")[0]+"#kit="+encodeURIComponent(JSON.stringify(kit));$("link").value=u;
+ try{await navigator.clipboard.writeText(u);tellKit("Link copied. Open it on your other device, then press Save equipment. It holds your equipment, not your location.")}catch{$("linkbox").hidden=false;$("link").select();tellKit("Copy this link and open it on your other device. It holds your equipment, not your location.")}});
+const fromLink=()=>{if(!location.hash.startsWith("#kit="))return null;let k=null;try{k=tidy(JSON.parse(decodeURIComponent(location.hash.slice(5))))}catch{}
+ history.replaceState(null,"",location.pathname+location.search);if(!k)tellKit("That equipment link is damaged or incomplete.");return k};
+const linked=k=>{openKit(true);tellKit("This equipment came from a link. Press Save equipment to keep it on this device.")};
+try{const k=tidy(JSON.parse(localStorage.getItem(KIT)));if(k)kit=k}catch{}
+const sent=fromLink();if(sent)kit=sent;listKit();if(sent)linked();
+addEventListener("hashchange",()=>{const k=fromLink();if(k){useKit(k);linked()}});
 let was=null;try{was=JSON.parse(localStorage.getItem(SAVE))}catch{}
 if(!(was&&isFinite(was.lat)&&isFinite(was.lon)&&was.name&&was.tz)){const k=known("York");was={name:k[0],lat:k[1],lon:k[2],tz:k[3],zone:"local time there",low:40}}
 $("town").value=/°/.test(was.name)?"":was.name;$("lat").value=+was.lat.toFixed(2);$("lon").value=+was.lon.toFixed(2);$("low").value=was.low||40;was.low=was.low||40;
