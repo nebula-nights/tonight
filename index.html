@@ -55,7 +55,11 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 #map{height:420px;border-radius:6px;margin-top:8px;z-index:0;font:inherit;cursor:crosshair}#form{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr))}#mapbox{margin-top:16px}#gear{margin-top:44px}#kitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px;margin:18px 0}#kit{display:block}.rig{border:1px solid var(--rule);border-radius:6px;padding:8px 18px 18px;margin:0 0 20px}.rig legend{font-weight:800;font-size:20px;padding:0 8px;margin-left:-8px}.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;align-items:end}select{display:block;width:100%;height:46px;margin-top:4px;padding:0 8px;font:16px Archivo,"Segoe UI",sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}.cap{font-weight:600;margin:16px 0 0}.ticks{display:flex;flex-wrap:wrap;gap:0 24px}#kit .ticks label{display:flex;min-height:44px;font-weight:400;cursor:pointer}#kit .ticks input{width:22px;height:22px;margin:0;padding:0}.fov{color:var(--blue);font-weight:600;margin:6px 0 12px}#kitstate{color:var(--blue);font-weight:600;margin:16px 0 0}#kitstate:empty{display:none}#linkbox{display:block;margin-top:16px;font-weight:600}#link{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:16px Archivo,sans-serif;color:var(--ink);background:#120709;border:1px solid #a8655e;border-radius:6px}#kitlist input{margin:0}#kitlist dd{padding-left:34px}#kitlist .out dd{opacity:.65}.line b,.rig legend,#kitlist dt,h3{overflow-wrap:anywhere}form .btn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}#map .leaflet-control-attribution a{color:#0b5c8f}@media(max-width:760px){#form{grid-template-columns:1fr 1fr}#map{height:340px}.cells{grid-template-columns:1fr 1fr}.cells label:has([data-q=z]){grid-column:1/-1}.rig{padding:8px 12px 14px}}html{scroll-padding-top:72px}.menu{position:fixed;z-index:1100;top:0;left:0;right:0;background:#120709;border-bottom:1px solid #a8655e}.menu ul{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 0 0 -16px;padding:6px 0;list-style:none}.menu li{display:flex}.menu li a{display:flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:4px;color:var(--ink);font-weight:600;line-height:1.25;text-decoration:none}.menu li a:hover{background:#4a1518}.menu a[aria-current]{background:#4a1518;color:#ff8a72}@media(max-width:900px){.menu ul{gap:0;margin-left:-7px}.menu li a{padding:4px 7px;font-size:15px}}@media(max-width:760px){html{scroll-padding-top:108px}.menu ul{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:100%;margin:0;padding:4px 0}.menu li{grid-column:span 2}.menu li:nth-child(3),.menu li:nth-child(4){grid-column:span 3;order:1}.menu li a{width:100%;justify-content:center;text-align:center;padding:2px 4px;font-size:14px;line-height:1.2}}.shots{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 14px}.shot{display:block;width:210px;color:var(--ink);font-weight:600;text-decoration:none}.shot span{display:block;aspect-ratio:3/2;margin-bottom:6px;border-radius:6px;background:#000 url(pictures/targets.jpg);background-size:600% 700%}.shot:hover span{outline:2px solid var(--red)}#back .shot{width:150px;margin-top:8px}#back .shot span{margin:0}
 #week{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}#week li{display:flex}.night{display:flex;flex-direction:column;gap:8px;width:100%;height:auto;padding:12px;text-align:left;font-weight:400;font-size:15px;line-height:1.35;background:#1d0c0e;color:var(--ink);border-color:var(--rule)}.night:hover{background:#4a1518}.night[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.night b{font-size:17px}.night .mini{display:flex;gap:1px;height:16px;width:100%}.night .mini i{flex:1;border-radius:2px}.night .sum{font-weight:600}.night .mn{color:var(--soft)}.night em{font-style:normal;font-weight:600;color:#ff8a72}.first{padding-bottom:0}
 @media(max-width:1000px){#week{grid-template-columns:minmax(0,1fr)}.night{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;align-items:center}.night .mini,.night .sum,.night .mn{grid-column:2}.night b{grid-row:1}.night em{grid-row:2}}
-@media(max-width:760px){.shots{display:grid;grid-template-columns:1fr 1fr}.shot{width:auto}}</style>
+@media(max-width:1000px){.night .cond{grid-column:2}.night .rate{grid-row:2;grid-column:1}.night em{grid-row:3}}
+.night .rate{font-weight:600;color:var(--soft)}.night .rate.good{color:var(--blue)}.night .cond{color:var(--soft)}
+#form .tick{grid-column:1/-1;display:flex;min-height:44px;font-weight:400;cursor:pointer}#form .tick input{width:22px;height:22px;margin:0;padding:0}#dirs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;border:0;margin:0;padding:0}#dirs legend{padding:0;margin-bottom:10px;max-width:68ch}#form.bydir{grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr))}
+.frame{margin:14px 0 0}.frame summary{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid #a8655e;border-radius:6px;font-weight:600;cursor:pointer;list-style:none}.frame summary::-webkit-details-marker{display:none}.frame summary:hover{background:#4a1518}.frame[open] .shut,.frame:not([open]) .open{display:none}.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px;margin:16px 0 8px}.frames figure{margin:0}.view{position:relative;aspect-ratio:1;overflow:hidden;border-radius:6px;background:#000;display:grid;place-items:center;color:var(--soft);font-size:15px}.view img{position:absolute;inset:0;width:100%;height:100%;filter:brightness(1.7)}.view i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.view .cam{border:2px solid #fff;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #000}.view .size{border:1px dashed var(--blue);border-radius:50%}.frames figcaption{margin:8px 0 0;font-size:16px}.frames label{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;font-size:16px}.frames input{width:100%}
+@media(max-width:760px){#form.bydir{grid-template-columns:1fr 1fr}#dirs{grid-template-columns:1fr 1fr}.shots{display:grid;grid-template-columns:1fr 1fr}.shot{width:auto}}</style>
 </head>
 <body>
 <nav class="menu" aria-label="Pages"><div class="in"><ul><li><a href="./" aria-current="page">What to image</a></li><li><a href="annual-takahashi.html">Annual Plan</a></li><li><a href="workflow.html">Astrophotography workflow</a></li><li><a href="pictures.html">4K picture gallery</a></li><li><a href="equipment.html">My Equipment</a></li></ul></div></nav>
@@ -73,8 +77,11 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <label>Town or city<input id="town" list="towns" autocomplete="off" placeholder="For example, York"></label>
 <label>Latitude<input id="lat" inputmode="text" autocomplete="off" placeholder="53.96"></label>
 <label>Longitude<input id="lon" inputmode="text" autocomplete="off" placeholder="-1.08"></label>
-<label>Lowest height (°)<input id="low" inputmode="numeric" autocomplete="off" value="40"></label>
+<label id="lowbox">Lowest height (°)<input id="low" inputmode="numeric" autocomplete="off" value="40"></label>
 <label>Night starting on<input id="date" type="date"></label>
+<label class="tick"><input id="split" type="checkbox">Use a different lowest height in each direction</label>
+<fieldset id="dirs" hidden><legend>Set a higher limit where trees, buildings or a town's glow get in the way. Each direction covers a quarter of the sky, so north runs from north-west to north-east.</legend>
+<label>North (°)<input id="d0" inputmode="numeric" autocomplete="off"></label><label>East (°)<input id="d1" inputmode="numeric" autocomplete="off"></label><label>South (°)<input id="d2" inputmode="numeric" autocomplete="off"></label><label>West (°)<input id="d3" inputmode="numeric" autocomplete="off"></label></fieldset>
 <div class="btn"><button>Make the plan</button> <button type="button" class="alt" id="fresh" hidden>Update weather</button> <button type="button" class="alt" id="pick" aria-expanded="false" aria-controls="mapbox">Choose on a map</button> <button type="button" class="alt" id="today" hidden>Back to tonight</button></div>
 </form>
 <datalist id="towns"></datalist>
@@ -98,7 +105,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <section class="first"><div class="in">
 <h2>The next seven nights</h2>
 <p id="weekbest" role="status"></p>
-<p>Choose a night to plan it. An hour counts as clear when the middle forecast has 40% cloud or less.</p>
+<p>Choose a night to plan it. Ratings weigh up clear hours, wind and how steady the air is. An hour counts as clear when the middle forecast has 40% cloud or less. Steadiness is a rough guide from the jet stream, not a measurement.</p>
 <ul id="week"></ul>
 </div></section>
 <div id="plan">
@@ -124,7 +131,7 @@ thead{display:none}tr{display:block;border-top:1px solid var(--rule);padding:10p
 <p style="margin-top:12px">Do not turn the camera or change focus between the last frames and the flats.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Map by <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, loaded only if you open it. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data. Your equipment stays on your device.</small></div></footer>
+<footer><div class="in"><small>Forecasts and place search by <a href="https://open-meteo.com/">Open-Meteo</a>, checked when the page opens and every 15 minutes. Sky brightness from David Lorenz's <a href="https://djlorenz.github.io/astronomy/lp/">Light Pollution Atlas</a>, 2025. Map by <a href="https://www.openstreetmap.org/">OpenStreetMap</a>, loaded only if you open it. Town positions from <a href="https://www.geonames.org/">GeoNames</a>. The places you look up are sent to these services only to get their data. Framing pictures are from the Digitized Sky Survey, supplied by <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">CDS, Strasbourg</a>, and loaded only if you open them. Your equipment stays on your device.</small></div></footer>
 <noscript>This page needs JavaScript turned on.</noscript>
 <script>
 {
@@ -134,6 +141,9 @@ const PLACES=[["London", 51.51, -0.13, "Europe/London"], ["Birmingham", 52.48, -
 const R=Math.PI/180,sn=x=>Math.sin(x*R),cs=x=>Math.cos(x*R),as=x=>Math.asin(x)/R,days=t=>(t-Date.UTC(2000,0,1,12))/864e5;
 const lst=(t,lon)=>280.46062+360.98564737*days(t)+lon;
 const high=(ra,de,t,p)=>as(sn(p.lat)*sn(de)+cs(p.lat)*cs(de)*cs(lst(t,p.lon)-ra));
+// Direction of a target (0 north, 90 east) and the lowest height allowed there: p.dir holds north, east, south, west if they differ
+const facing=(ra,de,t,p)=>{const h=lst(t,p.lon)-ra;return(Math.atan2(-cs(de)*sn(h),sn(de)*cs(p.lat)-cs(de)*cs(h)*sn(p.lat))/R+360)%360};
+const floor=(ra,de,t,p)=>p.dir?p.dir[Math.floor((facing(ra,de,t,p)+45)%360/90)]:p.low;
 const sunHigh=(t,p)=>{const n=days(t),g=357.528+.9856003*n,l=280.46+.9856474*n+1.915*sn(g)+.02*sn(2*g);return high(Math.atan2(cs(23.44)*sn(l),cs(l))/R,as(sn(23.44)*sn(l)),t,p)};
 const moonHigh=(t,p)=>{const d=days(t),L=218.316+13.176396*d,m=134.963+13.064993*d,f=93.272+13.22935*d,E=297.85+12.190749*d,k=357.53+.98560028*d;
  const l=L+6.289*sn(m)+1.274*sn(2*E-m)+.658*sn(2*E)-.186*sn(k),b=5.128*sn(f);
@@ -191,13 +201,14 @@ const make=(p,now)=>{
  const up=(n,t)=>high(OB[n][0]*15,OB[n][1],t,p),ha=(n,t)=>((lst(t,p.lon)-OB[n][0]*15)%360+540)%360-180;
  const naut=S.filter(x=>x.sun<-12),astro=S.filter(x=>x.sun<-18);
  if(!naut.length)return{day,dark:false};
- const fit=(o,x)=>{if(up(o[0],x.t)<p.low)return null;const f=o[1].find(f=>allow(f[1],x));return f?[o[0],f]:null};
+ const fit=(o,x)=>{if(up(o[0],x.t)<floor(OB[o[0]][0]*15,OB[o[0]][1],x.t,p))return null;const f=o[1].find(f=>allow(f[1],x));return f?[o[0],f]:null};
  const blocks=pick=>{const o=[];for(const x of S){const c=pick(x),l=o[o.length-1];if(!c)continue;if(l&&l.n===c[0]&&l.f===c[1]&&l.z===x.t-STEP)l.z=x.t;else o.push({n:c[0],f:c[1],a:x.t,z:x.t})}
   o.forEach((b,i)=>{if(i&&b.a-o[i-1].z<=2*STEP)b.a=o[i-1].z+2*STEP});return o.filter(b=>b.z-b.a>=18e5)};
  const taken=new Set();
  const plan=kit.filter((r,i)=>inUse(p,r,i)).map(rig=>{const n=rig.n,ex=EXAMPLE.findIndex(e=>same(e,rig)),pool=ex<0?poolFor(rig,S,fit,up,ha,taken):POOL[ex][1];let cur=null;const done=new Set();
-  const bl=blocks(x=>{const ok=o=>fit(o,x)&&ha(o[0],x.t)<o[2]*15.04;
-   if(cur&&!ok(cur)){done.add(cur[0]);cur=null}
+  const bl=blocks(x=>{const ok=(o,y=x)=>fit(o,y)&&ha(o[0],y.t)<o[2]*15.04;
+   // With different limits a target can dip out and come back, so it is finished only when it cannot return
+   if(cur&&!ok(cur)){if(!(p.dir&&S.some(y=>y.t>x.t&&ok(cur,y))))done.add(cur[0]);cur=null}
    if(!cur)cur=pool.find(o=>!done.has(o[0])&&ok(o))||null;
    return cur?fit(cur,x):null});
   const rows=[],flips=[],bars=[];
@@ -208,7 +219,7 @@ const make=(p,now)=>{
   const used=bl.map(b=>b.n);
   const spare=pool.filter(o=>!used.includes(o[0])).map(o=>blocks(x=>fit(o,x)).sort((a,b)=>(b.z-b.a)-(a.z-a.a))[0]).filter(b=>b&&b.z-b.a>=36e5),back=(ex<0?spare:spare.sort((a,b)=>(b.z-b.a)-(a.z-a.a)))[0];
   for(const u of used)taken.add(u);if(back)taken.add(back.n);
-  return{n,used:[...new Set(used)],rows,flips,bars,back,filters:[...new Set(bl.map(b=>b.f[0].replace(/, \d.*$/,"")))]}});
+  return{n,rig,used:[...new Set(used)],rows,flips,bars,back,filters:[...new Set(bl.map(b=>b.f[0].replace(/, \d.*$/,"")))]}});
  const o={};for(const x of new Intl.DateTimeFormat("en-GB",{timeZone:p.tz,minute:"numeric"}).formatToParts(naut[0].t))o[x.type]=x.value;
  const a=naut[0].t,start=a-(+o.minute)*6e4,end=naut[naut.length-1].t,span=Math.max(2,Math.ceil((end-start)/36e5)),hr=t=>(t-start)/36e5;
  let rise=null,set=null;for(let i=1;i<S.length;i++){if(S[i].t<a||S[i].t>end)continue;if(S[i-1].moon<-.8&&S[i].moon>=-.8)rise=S[i].t;if(S[i-1].moon>=-.8&&S[i].moon<-.8)set=S[i].t}
@@ -218,21 +229,27 @@ const make=(p,now)=>{
 // ---- Weather: five forecasts from Open-Meteo ----
 const M=["ukmo_seamless","ecmwf_ifs025","icon_seamless","gfs_seamless","meteofrance_seamless"];
 const middle=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:Math.round((a[n/2-1]+a[n/2])/2)};
+// How steady the air is likely to be, from the jet stream's speed in mph
+const air=j=>j<50?"Steady air":j<90?"Fairly steady air":"Unsteady air";
+// A night's rating: clear hours first, then wind and steadiness
+const rate=n=>{const f=n.clear/n.span;return n.clear<Math.min(3,n.span)?0:f<.5||n.gust>=30?1:f>=.75&&n.jet<50&&n.gust<20?3:2},RATE=["Mostly cloudy","Mixed","Good","Excellent"];
 const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 const get=async(u,o)=>{const r=await fetch(u,{signal:AbortSignal.timeout(20000),...o});if(!r.ok)throw Error(r.status);return r};
 const forecast=async(p,v)=>{
  const iso=t=>new Date(t).toISOString().slice(0,10);
- const h=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(2)}&longitude=${p.lon.toFixed(2)}&hourly=cloud_cover,wind_gusts_10m,precipitation,temperature_2m,dew_point_2m&models=${M.join()}&wind_speed_unit=mph&timeformat=unixtime&timezone=UTC&start_date=${iso(v.ms)}&end_date=${iso(v.ms+v.span*36e5)}`,{cache:"no-store"})).json()).hourly;
+ const h=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(2)}&longitude=${p.lon.toFixed(2)}&hourly=cloud_cover,wind_gusts_10m,precipitation,temperature_2m,dew_point_2m,wind_speed_250hPa&models=${M.join()}&wind_speed_unit=mph&timeformat=unixtime&timezone=UTC&start_date=${iso(v.ms)}&end_date=${iso(v.ms+v.span*36e5)}`,{cache:"no-store"})).json()).hourly;
  const at0=h.time.indexOf(Math.floor(v.ms/36e5)*3600);if(at0<0)throw Error("hours");
  const hrs=[...Array(v.span)].map((_,i)=>i),at=(k,x)=>M.map(m=>(h[k+"_"+m]||[])[at0+x]).filter(n=>typeof n==="number");
  if(hrs.some(x=>at("cloud_cover",x).length<2))throw Error("cloud");
+ const jet=middle(hrs.flatMap(x=>at("wind_speed_250hPa",x))),far=v.plan.filter(x=>x.rig.f>=1000).map(x=>x.n);
  const runs=l=>{const o=[];for(const x of l){const e=o[o.length-1];if(e&&e[1]===x)e[1]=x+1;else o.push([x,x+1])}return list(o.map(([a,b])=>range(v.ms+a*36e5,v.ms+b*36e5,v.tz)))};
  const c=hrs.map(x=>middle(at("cloud_cover",x))),clear=hrs.filter(x=>c[x]<=40),bad=hrs.filter(x=>c[x]>=75);
  const agree=hrs.filter(x=>Math.max(...at("cloud_cover",x))<=40),split=hrs.filter(x=>{const a=at("cloud_cover",x);return Math.max(...a)-Math.min(...a)>=60});
  const g=hrs.flatMap(x=>at("wind_gusts_10m",x)),t=hrs.flatMap(x=>at("temperature_2m",x)),gap=Math.min(...hrs.map(x=>middle(at("temperature_2m",x))-middle(at("dew_point_2m",x)))),wet=hrs.filter(x=>at("precipitation",x).some(n=>n>=.1));
  return{c,best:(clear.length?`Best chance of clear sky: ${runs(clear)}.`:`No hour ${when()} looks properly clear.`)+(bad.length?` Cloud is likely ${runs(bad)}.`:""),
  w:[["Cloud",(agree.length?`Every forecast has it mostly clear ${runs(agree)}.`:"There is no hour when every forecast is mostly clear.")+(split.length?` They disagree widely ${runs(split)}.`:"")],
- ["Wind",`Gusts of ${Math.round(Math.min(...g))} to ${Math.round(Math.max(...g))} mph through the night.`+(Math.max(...g)>=20?" Check the first long-focus frames for trailed stars.":"")],
+ ["Wind",!g.length?"Not in the forecast just now.":`Gusts of ${Math.round(Math.min(...g))} to ${Math.round(Math.max(...g))} mph through the night.`+(Math.max(...g)>=20?" Check the first long-focus frames for trailed stars.":"")],
+ ...(isFinite(jet)?[["Steadiness",`The jet stream is about ${Math.round(jet)} mph, so expect ${air(jet).toLowerCase()}. `+(!far.length?"":jet>=90?`${list(far)} will suffer most, so choose larger targets.`:jet<50?`Good for ${list(far)}.`:"")]]:[]),
  ["Dew and frost",`Between ${Math.round(Math.max(...t))||0}°C and ${Math.round(Math.min(...t))||0}°C. `+(gap<3?"Close to the dew point, so have the dew heaters on.":"Not very close to the dew point, but keep an eye on it.")],
  ["Rain",wet.length?`At least one forecast has rain or snow ${runs(wet)}. Do not leave telescopes open unattended.`:"None in any of the forecasts."]]}};
 // ---- Dark sky: D. Lorenz Light Pollution Atlas, read the way the atlas site reads it ----
@@ -255,7 +272,16 @@ const drawLine=(v,c)=>{const pos=h=>h/v.span*100;
 const SLUG=["soul-nebula-ic-1848", "heart-nebula-ic-1805", "pacman-nebula", "bow-tie-nebula-ngc-40", "little-dumbbell-nebula-m76", "wizard-nebula-ngc-7380", "spaghetti-nebula", "california-nebula-ngc-1499", "hidden-galaxy-ic-342", "cigar-galaxy-m82", "andromeda-galaxy-m31", "pleiades-m45", "spiral-galaxy-m106", "rosette-nebula", "bat-and-squid-nebulae", "veil-nebula", "markarians-chain-m84-and-m86", "hercules-cluster-m13", "sunflower-galaxy-m63", "black-eye-galaxy-m64", "orion-nebula-m42-and-running-man", "horsehead-and-flame-nebulae", "jellyfish-nebula", "crab-nebula-m1", "north-america-and-pelican", "crescent-nebula", "cocoon-nebula-ic-5146", "elephants-trunk-nebula", "bubble-nebula-ngc-7635", "dumbbell-nebula-m27", "iris-nebula-ngc-7023", "triangulum-galaxy-m33", "whirlpool-galaxy-m51", "pinwheel-galaxy-m101", "bodes-galaxy-m81-and-cigar-galaxy-m82", "leo-triplet-m65-m66-and-ngc-3628", "fireworks-galaxy-ngc-6946", "deer-lick-group-ngc-7331", "globular-cluster-m5"],
 PIC={"Soul": 0, "Heart": 1, "Pacman": 2, "Bow Tie": 3, "Little Dumbbell": 4, "Wizard": 5, "Spaghetti": 6, "California": 7, "Hidden Galaxy": 8, "Cigar": 9, "Andromeda": 10, "Pleiades": 11, "M106": 12, "Rosette": 13, "Bat": 14, "Veil": 15, "Markarian's Chain": 16, "Hercules Cluster": 17, "Sunflower": 18, "Black Eye": 19, "Orion Nebula": 20, "Horsehead": 21, "Jellyfish": 22, "Crab": 23, "North America": 24, "Pelican": 24, "Crescent": 25, "Cocoon": 26, "Elephant's Trunk": 27, "Bubble": 28, "Dumbbell": 29, "Iris": 30, "Triangulum": 31, "Whirlpool": 32, "Pinwheel": 33, "Bode's Galaxy": 34, "Leo Triplet": 35, "Fireworks": 36, "Deer Lick": 37, "M5": 38};
 const shot=(n,cap)=>{const i=PIC[n];return i===undefined?"":`<a class="shot" href="pictures.html#${SLUG[i]}"${cap?"":` aria-label="Picture of ${esc(n)}"`}><span style="background-position:${i%6*20}% ${Math.floor(i/6)/6*100}%"></span>${cap?esc(n):""}</a>`};
-const drawTab=v=>{$("tab").innerHTML=!v.plan.length?"<p>No telescope is ticked. Tick at least one under What are you imaging with?</p>":v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<div class="shots">${x.used.map(n=>shot(n,true)).join("")}</div><table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>`:`<p>No planned target fits here ${when()}.</p>`)).join("");$("shotnote").hidden=!$("tab").querySelector(".shot")};
+// Framing: the camera's outline over a sky survey picture at the same scale. WHOLE is the full size, in arcminutes, where the planner's own figure covers only part
+const WHOLE={"Veil":180},deg=d=>d>=1?d.toFixed(1)+"°":Math.round(d*60)+"′";
+const view=(rig,n,spare)=>{const[w,h]=field(rig),z=(WHOLE[n]||TYPE[n][1])/60,f=Math.min(90,Math.max(Math.hypot(w,h)*1.1,z*1.15)),lo=Math.min(w,h),hi=Math.max(w,h),pc=x=>(x/f*100).toFixed(2)+"%";
+ const says=z<lo*.15?"It fits, but will look small.":z<lo*.7?"It fits with room to spare.":z<=lo?"It fits.":z<=hi?"It is a tight fit, so edges may be cut off. Turning the camera may help.":"It is too big for one picture.";
+ return`<figure><div class="view"><span>Loading the sky…</span><img alt="" hidden data-src="https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&amp;width=600&amp;height=600&amp;fov=${f.toFixed(3)}&amp;projection=TAN&amp;coordsys=icrs&amp;ra=${(OB[n][0]*15).toFixed(3)}&amp;dec=${OB[n][1]}&amp;format=jpg"><i class="size" style="width:${pc(z)};height:${pc(z)}"></i><i class="cam" style="width:${pc(w)};height:${pc(h)}"></i></div><figcaption><b>${esc(n)}</b>${spare?" (backup)":""}: about ${deg(z)} across. ${says}</figcaption><label>Camera angle<input type="range" min="0" max="175" step="5" value="0" aria-valuetext="0 degrees"><output>0°</output></label></figure>`};
+const frame=x=>`<details class="frame"><summary><span class="shut">Show the framing</span><span class="open">Hide the framing</span></summary><div class="frames">${x.used.map(n=>view(x.rig,n)).join("")}${x.back?view(x.rig,x.back.n,true):""}</div><p><small>The white outline is your camera, ${shape(x.rig)}. The dashed circle is the target's rough size. North is up and east is left. At 0° the sensor's width runs east to west, and the angle turns it from north towards east.</small></p></details>`;
+$("tab").addEventListener("toggle",e=>{if(e.target.open)for(const i of e.target.querySelectorAll("img[data-src]")){const s=i.previousElementSibling;i.onload=()=>{i.hidden=false;s.hidden=true};i.onerror=()=>{s.textContent="Sky picture not available just now"};i.src=i.dataset.src;i.removeAttribute("data-src")}},true);
+$("tab").addEventListener("input",e=>{const f=e.target.closest("figure"),a=e.target.value;f.querySelector(".cam").style.transform=`translate(-50%,-50%) rotate(${-a}deg)`;f.querySelector("output").textContent=a+"°";e.target.setAttribute("aria-valuetext",a+" degrees")});
+let tabWas="";
+const drawTab=v=>{const html=!v.plan.length?"<p>No telescope is ticked. Tick at least one under What are you imaging with?</p>":v.plan.map(x=>`<h3>${esc(x.n)}</h3>`+(x.rows.length?`<div class="shots">${x.used.map(n=>shot(n,true)).join("")}</div><table><thead><tr><th>Time</th><th>Target</th><th>Filter and exposure</th><th>Height</th></tr></thead><tbody>${x.rows.map(c=>c.length<3?`<tr class="flip"><td>${c[0]}</td><td colspan="3">${c[1]}</td></tr>`:`<tr><td>${c[0]}</td><td><b>${c[1]}</b></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join("")}</tbody></table>${frame(x)}`:`<p>No planned target fits here ${when()}.</p>`)).join("");if(html!==tabWas)$("tab").innerHTML=tabWas=html;$("shotnote").hidden=!$("tab").querySelector(".shot")};
 let turn=0,now=null,ask=0,cur=null,look=0,checking=false;
 const dayText=t=>new Date(t).toISOString().slice(0,10);
 const setNight=p=>{const e=evening(p.tz,Date.now()),d=$("date");if(night<=e)night=null;d.min=dayText(e);d.max=dayText(e+730*864e5);if(night||document.activeElement!==d)d.value=dayText(night||e);
@@ -269,19 +295,21 @@ const darkHours=(p,eve)=>{const mid=Math.round((eve+864e5-p.lon/15*36e5)/STEP)*S
  return{eve,ms,span,moon:`Moon ${moon}, ${moonLit(mid)}% lit`,free:[...Array(span)].map((_,i)=>!up(ms+(i+.5)*36e5))}};
 let weekKey="",weekAt=0,weekTurn=0,week7=[],weekState="";
 const drawWeek=p=>{const box=$("week"),held=[...box.querySelectorAll("button")].indexOf(document.activeElement),on=eveOf(p),name=(t,o)=>new Date(t).toLocaleDateString("en-GB",{...o,timeZone:"UTC"}).replace(",","");
- const rated=week7.filter(n=>n.cloud),top=rated.reduce((b,n)=>!b||n.clear>b.clear||n.clear===b.clear&&n.dark>b.dark?n:b,null),best=top&&top.clear>=3?top:null;
+ const rated=week7.filter(n=>n.cloud),top=rated.filter(n=>n.clear>=3).reduce((b,n)=>!b||(n.rate-b.rate||n.clear-b.clear||n.dark-b.dark)>0?n:b,null),best=top,cond=n=>[isFinite(n.jet)?air(n.jet):"",isFinite(n.gust)?`gusts to ${n.gust} mph`:"",n.dew?"dew likely":""].filter(Boolean).join(", ").replace(/^g/,"G").replace(/^d/,"D");
  box.innerHTML=week7.map(n=>{const sum=!n.span?"Too light to image":n.cloud?`${n.clear} of ${n.span} dark hours clear`:weekState==="load"?"Checking the forecast…":weekState==="fail"?"Forecast not available":"No forecast yet";
-  return`<li><button type="button" class="night" aria-pressed="${n.eve===on}"><b>${name(n.eve,{weekday:"short",day:"numeric",month:"short"})}</b>${n.cloud?`<span class="mini" aria-hidden="true">${n.cloud.map(c=>`<i style="background:${c===null?"#ffffff14":`rgb(108 192 245/${(.08+.92*(1-c/100)).toFixed(2)})`}"></i>`).join("")}</span>`:""}<span class="sum">${sum}</span>${n.span?`<span class="mn">${n.moon}</span>`:""}${n===best?"<em>Best night</em>":""}</button></li>`}).join("");
+  return`<li><button type="button" class="night" aria-pressed="${n.eve===on}"><b>${name(n.eve,{weekday:"short",day:"numeric",month:"short"})}</b>${n.cloud?`<span class="rate${n.rate>1?" good":""}">${RATE[n.rate]}</span><span class="mini" aria-hidden="true">${n.cloud.map(c=>`<i style="background:${c===null?"#ffffff14":`rgb(108 192 245/${(.08+.92*(1-c/100)).toFixed(2)})`}"></i>`).join("")}</span>`:""}<span class="sum">${sum}</span>${n.span?`<span class="mn">${n.moon}</span>`:""}${n.cloud?`<span class="cond">${cond(n)}</span>`:""}${n===best?"<em>Best night</em>":""}</button></li>`}).join("");
  const B=[...box.querySelectorAll("button")];B.forEach((b,i)=>b.addEventListener("click",()=>{const e=week7[i].eve;if(e===eveOf(now))return;night=i?e:null;$("date").value=dayText(e);ask++;show(now)}));if(held>=0&&B[held])B[held].focus({preventScroll:true});
- $("weekbest").textContent=best?`Best night: ${name(best.eve,{weekday:"long",day:"numeric",month:"long"})}, with ${best.clear} of ${best.span} dark hours clear.${best.eve-week7[0].eve>3*864e5?" It is some days away, so check again nearer the time.":""}`:rated.length?"No night in the forecast looks properly clear.":weekState==="fail"?"Could not get the seven-night forecast. It will try again in 15 minutes.":""};
+ $("weekbest").textContent=best?`Best night: ${name(best.eve,{weekday:"long",day:"numeric",month:"long"})}, rated ${RATE[best.rate].toLowerCase()}, with ${best.clear} of ${best.span} dark hours clear.${best.eve-week7[0].eve>3*864e5?" It is some days away, so check again nearer the time.":""}`:rated.length?"No night in the forecast looks properly clear.":weekState==="fail"?"Could not get the seven-night forecast. It will try again in 15 minutes.":""};
 const weekly=async(p,force)=>{const first=evening(p.tz,Date.now()),key=[p.lat,p.lon,p.tz,first].join();
  if(key===weekKey&&!force&&weekState==="ok"&&Date.now()-weekAt<84e4||key===weekKey&&weekState==="load")return drawWeek(p);
  const me=++weekTurn,same=key===weekKey&&week7.some(n=>n.cloud);if(!same){week7=[...Array(7)].map((_,i)=>darkHours(p,first+i*864e5));weekKey=key;weekState="load"}drawWeek(p);
  const N=week7.filter(n=>n.span);if(!N.length){weekState="ok";weekAt=Date.now();return drawWeek(p)}
- try{const iso=t=>new Date(t).toISOString().slice(0,10),l=N[N.length-1],h=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(2)}&longitude=${p.lon.toFixed(2)}&hourly=cloud_cover&models=${M.join()}&timeformat=unixtime&timezone=UTC&start_date=${iso(N[0].ms)}&end_date=${iso(l.ms+l.span*36e5)}`,{cache:"no-store"})).json()).hourly;
+ try{const iso=t=>new Date(t).toISOString().slice(0,10),l=N[N.length-1],h=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(2)}&longitude=${p.lon.toFixed(2)}&hourly=cloud_cover,wind_gusts_10m,temperature_2m,dew_point_2m,wind_speed_250hPa&models=${M.join()}&wind_speed_unit=mph&timeformat=unixtime&timezone=UTC&start_date=${iso(N[0].ms)}&end_date=${iso(l.ms+l.span*36e5)}`,{cache:"no-store"})).json()).hourly;
   if(me!==weekTurn)return;
   for(const n of N){const at=h.time.indexOf(Math.floor(n.ms/36e5)*3600),c=[...Array(n.span)].map((_,i)=>{const v=at<0?[]:M.map(m=>(h["cloud_cover_"+m]||[])[at+i]).filter(x=>typeof x==="number");return v.length<2?null:middle(v)});
-   n.cloud=c.includes(null)?null:c;if(n.cloud){n.clear=c.filter(x=>x<=40).length;n.dark=c.filter((x,i)=>x<=40&&n.free[i]).length}}
+   n.cloud=c.includes(null)?null:c;if(n.cloud){n.clear=c.filter(x=>x<=40).length;n.dark=c.filter((x,i)=>x<=40&&n.free[i]).length;
+    const H=c.map((_,i)=>i),all=(k,i)=>M.map(m=>(h[k+"_"+m]||[])[at+i]).filter(x=>typeof x==="number"),mid=(k,i)=>middle(all(k,i));
+    n.gust=Math.round(Math.max(...H.flatMap(i=>all("wind_gusts_10m",i))));n.jet=middle(H.flatMap(i=>all("wind_speed_250hPa",i)));n.dew=H.some(i=>mid("temperature_2m",i)-mid("dew_point_2m",i)<3);n.rate=rate(n)}}
   weekState="ok";weekAt=Date.now()}
  catch{if(me!==weekTurn)return;weekState=same?"ok":"fail"}
  drawWeek(now)};
@@ -296,7 +324,7 @@ const show=async p=>{
    ...line("Worth knowing","This is an estimate from satellite data, not a measurement. For a town it is the centre, so a site outside it will usually be darker."))
  }).catch(()=>{if(me===turn)$("sky").replaceChildren(...line("Not available just now","Could not read the light pollution atlas."))});
  if(!v.dark){$("best").textContent=`It does not get dark enough at ${p.name} ${when()} for this plan.`;for(const i of["back","flats","wx"])$(i).replaceChildren(...line(`Nothing to plan ${when()}`,"The nights here are too light at this time of year."));$("state").textContent=say;return}
- drawLine(v,null);drawTab(v);$("best").textContent=v.any||!v.plan.length?v.moon:`None of the planned targets fits: they need to be above ${p.low}° in a dark enough sky. ${v.moon}`;
+ drawLine(v,null);drawTab(v);$("best").textContent=v.any||!v.plan.length?v.moon:`None of the planned targets fits: they need to be above ${p.dir?"your height limits":p.low+"°"} in a dark enough sky. ${v.moon}`;
  $("dark").textContent=`Narrowband can run from about ${range(...v.naut,p.tz)}`+(v.astro?`, and colour and L from about ${range(...v.astro,p.tz)}, when the Moon is down.`:". It does not get fully dark for colour.")+(v.plan.some(x=>x.flips.length)?" At each flip, re-centre, check focus and restart guiding.":"");
  if(!v.plan.length)for(const i of["back","flats"])$(i).replaceChildren(...line("No telescope ticked","Tick one to see this."));
  else{$("back").replaceChildren(...v.plan.flatMap(x=>{if(x.back){const l=line(`${x.n}: ${x.back.n}`,`${x.back.f[0]}, ${range(x.back.a,x.back.z,p.tz)}.`);l[1].insertAdjacentHTML("beforeend",shot(x.back.n));return l}return line(x.n,`No other target on the list fits here ${when()}.`)}));
@@ -327,11 +355,14 @@ for(const i of["lat","lon"])$(i).addEventListener("input",()=>{$("town").value="
 const pasted=t=>{const m=t.replace(/[−–]/g,"-").match(/(?:^|@)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:$|,)/);return m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180?m:null};
 const zoneAt=async(a,o)=>{try{const z=(await(await get(`https://api.open-meteo.com/v1/forecast?latitude=${a.toFixed(2)}&longitude=${o.toFixed(2)}&timezone=auto`)).json()).timezone;new Intl.DateTimeFormat("en-GB",{timeZone:z});if(z)return[z,"local time there"]}catch{}return[Intl.DateTimeFormat().resolvedOptions().timeZone||"Europe/London","this device's time zone"]};
 let mark=()=>{};
+const split=on=>{$("split").checked=on;$("dirs").hidden=!on;$("lowbox").hidden=on;$("form").classList.toggle("bydir",on)};
+$("split").addEventListener("change",()=>{const on=$("split").checked;if(on)for(let i=0;i<4;i++)if(!$("d"+i).value)$("d"+i).value=$("low").value;split(on)});
 $("form").addEventListener("submit",async e=>{
  e.preventDefault();const mine=++ask,g=pasted($("town").value.trim());if(g){$("town").value="";$("lat").value=+(+g[1]).toFixed(2);$("lon").value=+(+g[2]).toFixed(2)}
- const t=$("town").value.trim(),h=+$("low").value,say=x=>{if(mine===ask)$("state").textContent=x};let p;
+ const t=$("town").value.trim(),h=+$("low").value,dir=$("split").checked?[0,1,2,3].map(i=>+$("d"+i).value):null,say=x=>{if(mine===ask)$("state").textContent=x};let p;
  const wrong=dateFault();if(wrong)return say(wrong);night=$("date").valueAsNumber;
- if(!(h>=10&&h<=80))return say("The lowest height needs to be a number from 10 to 80.");
+ if(dir){const i=dir.findIndex(n=>!(n>=10&&n<=80));if(i>=0){$("d"+i).focus();return say(`The lowest height for ${["north","east","south","west"][i]} needs to be a number from 10 to 80.`)}}
+ else if(!(h>=10&&h<=80))return say("The lowest height needs to be a number from 10 to 80.");
  if(t){let k=known(t);
   if(!k){say(`Looking up ${t}…`);try{const x=(await(await get("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(t))).json()).results?.[0];if(x)k=[[x.name,x.admin1,x.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(", "),x.latitude,x.longitude,x.timezone]}catch{return say("Could not look that town up just now. Enter its latitude and longitude instead.")}}
   if(mine!==ask)return;
@@ -340,7 +371,7 @@ $("form").addEventListener("submit",async e=>{
  else{const a=num($("lat").value,90),o=num($("lon").value,180);if(isNaN(a)||isNaN(o))return say("Enter a town, or a latitude from -90 to 90 and a longitude from -180 to 180.");
   say("Finding the local time there…");const z=await zoneAt(a,o);if(mine!==ask)return;
   p={name:`${Math.abs(a)}°${a<0?"S":"N"}, ${Math.abs(o)}°${o<0?"W":"E"}`,lat:a,lon:o,tz:z[0],zone:z[1]}}
- p.low=h;put(p);show(p);mark()});
+ p.low=h>=10&&h<=80?h:40;p.dir=dir;put(p);show(p);mark()});
 // ---- Equipment box: saved only on this device ----
 const KIT="imaging-equipment",SIZES=[["Full frame",36,24],["APS-C",...APSC],["Four Thirds",17.3,13],["1 inch",13.2,8.8],["1 inch square (533)",11.3,11.3],["1/1.2 inch (585)",11.2,6.3],["1/1.8 inch (678)",7.7,4.3],["1/2.8 inch (462, 662)",5.6,3.2],["Medium format",44,33]];
 const NAMES={L:"L",RGB:"RGB",Ha:"Ha",OIII:"OIII",SII:"SII",UV:"UV/IR cut",DUAL:"Dual-band"},tellKit=t=>{$("kitstate").textContent=t};
@@ -389,6 +420,7 @@ addEventListener("hashchange",()=>{const k=fromLink();if(k){useKit(k);linked()}}
 let was=null;try{was=JSON.parse(localStorage.getItem(SAVE))}catch{}
 if(!(was&&isFinite(was.lat)&&isFinite(was.lon)&&was.name&&was.tz)){const k=known("York");was={name:k[0],lat:k[1],lon:k[2],tz:k[3],zone:"local time there",low:40}}
 $("town").value=/°/.test(was.name)?"":was.name;$("lat").value=+was.lat.toFixed(2);$("lon").value=+was.lon.toFixed(2);$("low").value=was.low||40;was.low=was.low||40;
+if(!(Array.isArray(was.dir)&&was.dir.length===4&&was.dir.every(n=>n>=10&&n<=80)))was.dir=null;if(was.dir)was.dir.forEach((n,i)=>$("d"+i).value=n);split(!!was.dir);
 show(was);setInterval(()=>show(now),9e5);
 // ---- Map: loaded only when asked for ----
 const LEAF="https://unpkg.com/leaflet@1.9.4/dist/leaflet";
